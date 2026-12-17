@@ -22,7 +22,8 @@ export function ToolOrbit({ children }: ToolOrbitProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const frontGradientId = useId();
   const [angleOffset, setAngleOffset] = useState(0.4);
-  const pausedRef = useRef(false);
+  const hoveredRef = useRef(false);
+  const focusedRef = useRef(false);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -33,7 +34,7 @@ export function ToolOrbit({ children }: ToolOrbitProps) {
     const tick = (now: number) => {
       const dt = Math.min((now - lastTime) / 1000, 0.1);
       lastTime = now;
-      if (!pausedRef.current) {
+      if (!hoveredRef.current && !focusedRef.current) {
         setAngleOffset((prev) => (prev + dt * 0.34) % (Math.PI * 2));
       }
       rafId = window.requestAnimationFrame(tick);
@@ -69,12 +70,6 @@ export function ToolOrbit({ children }: ToolOrbitProps) {
 
   return (
     <div
-      onMouseEnter={() => {
-        pausedRef.current = true;
-      }}
-      onMouseLeave={() => {
-        pausedRef.current = false;
-      }}
       className="relative mx-auto flex aspect-[10/9] w-[min(92vw,360px)] items-center justify-center [--orbit-badge-radius:18px] sm:w-[430px] sm:[--orbit-badge-radius:22px] lg:w-[clamp(400px,36vw,520px)]"
     >
       {/* Subtle architectural crosshair markers */}
@@ -144,7 +139,14 @@ export function ToolOrbit({ children }: ToolOrbitProps) {
 
       {/* Orbit badges use scale and layering for depth while keeping the logo colors intact. */}
       <div
+        role="group"
         aria-label="Core engineering and design tools"
+        onFocus={() => {
+          focusedRef.current = true;
+        }}
+        onBlur={(event) => {
+          focusedRef.current = event.currentTarget.contains(event.relatedTarget);
+        }}
         className="pointer-events-none absolute inset-0"
       >
         {nodes.map(({ tool, depth, left, top, scale }) => {
@@ -159,13 +161,20 @@ export function ToolOrbit({ children }: ToolOrbitProps) {
                 zIndex: isFront ? 35 : 12,
                 transform: `translate(-50%, -50%) scale(${scale})`,
               }}
-              className="pointer-events-auto absolute will-change-transform"
+              className="pointer-events-auto absolute will-change-transform hover:!z-[36] focus-within:!z-[36]"
             >
-              <div
-                role="img"
-                title={tool.name}
-                aria-label={tool.name}
-                className="group relative flex size-[calc(var(--orbit-badge-radius)*2)] items-center justify-center rounded-full border border-fg/25 bg-bg transition-colors duration-200 hover:border-accent"
+              <a
+                href={tool.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${tool.name} (opens in a new tab)`}
+                onMouseEnter={() => {
+                  hoveredRef.current = true;
+                }}
+                onMouseLeave={() => {
+                  hoveredRef.current = false;
+                }}
+                className="group relative flex size-[calc(var(--orbit-badge-radius)*2)] items-center justify-center rounded-full border border-fg/25 bg-bg transition-colors duration-200 hover:border-accent focus-visible:border-accent"
               >
                 <img
                   src={`/images/tools/${tool.icon}`}
@@ -173,12 +182,12 @@ export function ToolOrbit({ children }: ToolOrbitProps) {
                   width={28}
                   height={28}
                   draggable={false}
-                  className="size-6 object-contain sm:size-7"
+                  className="size-6 object-contain sm:size-7 motion-safe:transition-transform motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110"
                 />
-                <span className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[3px] border border-fg/20 bg-bg px-2 py-0.5 font-mono text-[10px] text-fg opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                <span aria-hidden="true" className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[3px] border border-fg/20 bg-bg px-2 py-0.5 font-mono text-[10px] text-fg opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
                   {tool.name}
                 </span>
-              </div>
+              </a>
             </div>
           );
         })}

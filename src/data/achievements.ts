@@ -27,30 +27,11 @@ export const achievements: AchievementItem[] = [
     verificationUrl: null,
   },
   {
-    id: 'ctf-participation',
-    title: 'Capture the Flag (CTF) Competition Participation',
-    category: 'Cybersecurity',
-    description:
-      'Practiced applied problem solving across security challenges, reconnaissance, and vulnerability analysis in CTF environments.',
-    certificateImage: null,
-    verificationUrl: null,
-  },
-  {
     id: 'software-products',
     title: 'Personal Software Product Development & Releases',
     category: 'Engineering',
     description:
       'Built and shipped full-stack web products and desktop applications spanning EdTech, security tooling, and browser systems.',
-    certificateImage: null,
-    verificationUrl: null,
-  },
-  {
-    id: 'certificates-activities',
-    title: 'Technical Workshops & Certifications',
-    category: 'Continuous Learning',
-    description:
-      'Ongoing participation in technical workshops, developer sessions, and verified learning milestones.',
-    // Add certificate preview image path (e.g. '/images/certificates/cert-01.webp') & verification link when uploaded
     certificateImage: null,
     verificationUrl: null,
   },
