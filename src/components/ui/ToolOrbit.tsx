@@ -170,10 +170,10 @@ export function ToolOrbit({ children }: ToolOrbitProps) {
                 <img
                   src={`/images/tools/${tool.icon}`}
                   alt=""
-                  width={24}
-                  height={24}
+                  width={28}
+                  height={28}
                   draggable={false}
-                  className="size-5 object-contain sm:size-6"
+                  className="size-6 object-contain sm:size-7"
                 />
                 <span className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[3px] border border-fg/20 bg-bg px-2 py-0.5 font-mono text-[10px] text-fg opacity-0 transition-opacity duration-150 group-hover:opacity-100">
                   {tool.name}
