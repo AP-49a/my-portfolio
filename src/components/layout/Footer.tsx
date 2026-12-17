@@ -16,19 +16,19 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-[#303030] bg-[#0C0C0C] py-12 md:py-16">
+    <footer className="py-12 md:py-16">
       <div className="section-container">
         <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-display text-2xl font-black tracking-[-0.04em] text-[#F5F5F5]">
+            <p className="font-display text-2xl font-black tracking-[-0.04em] text-fg">
               {personalInfo.wordmark}
-              <span className="text-[#D4FA52]">.</span>
+              <span className="text-accent">.</span>
             </p>
-            <p className="mt-2 text-sm text-[#A0A0A0]">
-              Developer. Designer. Builder.
+            <p className="mt-2 text-sm text-fg/65">
+              Developer. Designer. <span className="text-accent">Builder.</span>
             </p>
-            <p className="mt-1 font-mono text-xs uppercase tracking-[0.14em] text-[#777C83]">
-              Kolkata, India.
+            <p className="mt-1 font-mono text-xs uppercase tracking-[0.14em] text-fg/45">
+              Kolkata, India · 22.5726° N, 88.3639° E
             </p>
           </div>
 
@@ -37,7 +37,7 @@ export function Footer() {
               href={personalInfo.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 text-sm text-[#A0A0A0] transition-colors hover:text-[#D4FA52]"
+              className="group inline-flex items-center gap-1.5 text-sm text-fg/65 transition-colors hover:text-accent"
             >
               <span>GitHub</span>
               <ArrowUpRight
@@ -51,7 +51,7 @@ export function Footer() {
                 href={personalInfo.links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 text-sm text-[#A0A0A0] transition-colors hover:text-[#D4FA52]"
+                className="group inline-flex items-center gap-1.5 text-sm text-fg/65 transition-colors hover:text-accent"
               >
                 <span>LinkedIn</span>
                 <ArrowUpRight
@@ -64,7 +64,7 @@ export function Footer() {
             <button
               type="button"
               onClick={handleBackToTop}
-              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#303030] px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
+              className="group inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-fg/20 bg-fg/[0.025] px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-fg transition-colors hover:border-accent hover:text-accent"
             >
               <span>Back to Top</span>
               <ArrowUp
@@ -75,7 +75,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-[#303030]/60 pt-6 text-xs text-[#777C83] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 text-xs text-fg/45 sm:flex-row sm:items-center sm:justify-between">
           <p>Designed and developed by Ankan Paul.</p>
           <p className="font-mono">
             © {CURRENT_YEAR} Ankan Paul. All rights reserved.

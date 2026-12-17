@@ -1,12 +1,9 @@
 import { cn } from '../../utils/cn';
 
-type HeadingVariant = 'metallic' | 'dark' | 'light';
-
 interface SectionHeadingProps {
   title: string;
-  number?: string;
+  label?: string;
   subtitle?: string;
-  variant?: HeadingVariant;
   as?: 'h1' | 'h2' | 'h3';
   align?: 'left' | 'center';
   className?: string;
@@ -15,27 +12,13 @@ interface SectionHeadingProps {
 
 export function SectionHeading({
   title,
-  number,
+  label,
   subtitle,
-  variant = 'metallic',
   as: Tag = 'h2',
   align = 'left',
   className,
   headingClassName,
 }: SectionHeadingProps) {
-  const variantClass =
-    variant === 'metallic'
-      ? 'display-heading'
-      : variant === 'dark'
-        ? 'display-heading-dark'
-        : 'display-heading-light';
-
-  const subtitleColor =
-    variant === 'dark' ? 'text-[#444444]' : 'text-[#A0A0A0]';
-
-  const numberColor =
-    variant === 'dark' ? 'text-[#555555]' : 'text-[#A0A0A0]';
-
   return (
     <div
       className={cn(
@@ -43,32 +26,21 @@ export function SectionHeading({
         className
       )}
     >
-      {number && (
-        <span
-          className={cn(
-            'font-mono text-xs tracking-[0.2em] uppercase mb-4 block',
-            numberColor
-          )}
-        >
-          {number}
+      {label && (
+        <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent mb-4 block">
+          {label}
         </span>
       )}
       <Tag
         className={cn(
-          variantClass,
-          'uppercase text-[clamp(2.85rem,7.5vw,6.75rem)]',
+          'display-heading uppercase text-[clamp(2.75rem,7.2vw,6.4rem)]',
           headingClassName
         )}
       >
         {title}
       </Tag>
       {subtitle && (
-        <p
-          className={cn(
-            'mt-5 text-base md:text-lg leading-relaxed max-w-2xl',
-            subtitleColor
-          )}
-        >
+        <p className="mt-5 text-base md:text-lg leading-relaxed max-w-2xl text-fg/65">
           {subtitle}
         </p>
       )}

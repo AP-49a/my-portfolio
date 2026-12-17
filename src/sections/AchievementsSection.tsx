@@ -14,15 +14,14 @@ export function AchievementsSection() {
     <section
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="relative border-t border-[#303030]/70 bg-[#0C0C0C] py-16 sm:py-28 lg:py-32"
+      className="relative py-16 sm:py-28 lg:py-32"
     >
       <div className="section-container">
         <FadeIn className="mb-10 sm:mb-14 md:mb-20">
           <div id="achievements-heading">
             <SectionHeading
               title="THE JOURNEY."
-              number="06 / EDUCATION & ACHIEVEMENTS"
-              variant="metallic"
+              label="[06 — EDUCATION & ACHIEVEMENTS]"
             />
           </div>
         </FadeIn>
@@ -30,44 +29,42 @@ export function AchievementsSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Education Block */}
           <FadeIn className="lg:col-span-5">
-            <div className="border-t border-[#303030] pt-8">
-              <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#D4FA52]">
-                <GraduationCap className="h-4 w-4" aria-hidden="true" />
-                <span>Education</span>
-              </div>
-
-              <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-[#F5F5F5] sm:text-3xl">
-                {education.institution}
-              </h3>
-
-              <p className="mt-3 text-base font-medium text-[#F5F5F5]/90">
-                {education.degree}
-              </p>
-
-              <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.12em] text-[#A0A0A0]">
-                {education.affiliation} · {education.location}
-              </p>
+            <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.16em] text-accent">
+              <GraduationCap className="h-4 w-4" aria-hidden="true" />
+              <span>Education</span>
             </div>
+
+            <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-fg sm:text-3xl">
+              {education.institution}
+            </h3>
+
+            <p className="mt-3 text-base font-medium text-fg/90">
+              {education.degree}
+            </p>
+
+            <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.12em] text-fg/55">
+              {education.affiliation} · {education.location}
+            </p>
           </FadeIn>
 
           {/* Achievements List */}
           <div className="lg:col-span-7">
-            <div className="border-t border-[#303030]">
+            <div className="space-y-8 sm:space-y-10">
               {achievements.map((item, index) => (
                 <FadeIn key={item.id} delay={index * 0.05}>
-                  <div className="flex flex-col gap-3 border-b border-[#303030] py-6 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                     <div className="max-w-xl">
-                      <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#A0A0A0]">
+                      <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-fg/55">
                         <Award
-                          className="h-3.5 w-3.5 text-[#D4FA52]"
+                          className="h-3.5 w-3.5 text-accent"
                           aria-hidden="true"
                         />
                         <span>{item.category}</span>
                       </div>
-                      <h4 className="mt-2 font-display text-lg font-bold tracking-tight text-[#F5F5F5] sm:text-xl">
+                      <h4 className="mt-2 font-display text-lg font-bold tracking-tight text-fg sm:text-xl">
                         {item.title}
                       </h4>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#A0A0A0]">
+                      <p className="mt-1.5 text-sm leading-relaxed text-fg/65">
                         {item.description}
                       </p>
                     </div>
@@ -83,7 +80,7 @@ export function AchievementsSection() {
                                 title: item.title,
                               })
                             }
-                            className="rounded-full border border-[#303030] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
+                            className="rounded-[4px] border border-fg/20 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-fg transition-colors hover:border-accent hover:text-accent"
                           >
                             Certificate
                           </button>
@@ -93,7 +90,7 @@ export function AchievementsSection() {
                             href={item.verificationUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-full border border-[#303030] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
+                            className="inline-flex items-center gap-1 rounded-[4px] border border-fg/20 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-fg transition-colors hover:border-accent hover:text-accent"
                           >
                             <span>Verify</span>
                             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -115,26 +112,26 @@ export function AchievementsSection() {
           role="dialog"
           aria-modal="true"
           aria-label={`${previewImage.title} certificate`}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0C0C0C]/90 p-6 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-bg/95 p-6"
           onClick={() => setPreviewImage(null)}
         >
           <div
-            className="max-w-3xl rounded-2xl border border-[#303030] bg-[#141414] p-4"
+            className="max-w-3xl rounded-[6px] border border-fg/20 bg-bg p-4"
             onClick={(e) => e.stopPropagation()}
           >
             <img
               src={previewImage.src}
               alt={`${previewImage.title} certificate`}
-              className="max-h-[75vh] w-auto rounded-lg object-contain"
+              className="max-h-[75vh] w-auto rounded-[4px] object-contain"
             />
             <div className="mt-3 flex items-center justify-between gap-4">
-              <p className="text-sm font-medium text-[#F5F5F5]">
+              <p className="text-sm font-medium text-fg">
                 {previewImage.title}
               </p>
               <button
                 type="button"
                 onClick={() => setPreviewImage(null)}
-                className="rounded-full border border-[#303030] px-3 py-1 font-mono text-xs text-[#F5F5F5] hover:border-[#D4FA52]"
+                className="rounded-[4px] border border-fg/20 px-3 py-1 font-mono text-xs text-fg hover:border-accent hover:text-accent"
               >
                 Close
               </button>

@@ -7,8 +7,8 @@ import type { MarqueeTile } from '../types';
 
 function MarqueeCard({ tile }: { tile: MarqueeTile }) {
   return (
-    <figure className="group relative w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-[16px] border border-[#303030] bg-[#141414] sm:w-[340px] sm:max-w-none lg:w-[420px]">
-      <div className="flex aspect-[420/270] w-full items-center justify-center overflow-hidden bg-[#111111]">
+    <figure className="group relative w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-[6px] bg-fg/[0.025] transition-colors duration-300 hover:bg-fg/[0.05] sm:w-[340px] sm:max-w-none lg:w-[420px]">
+      <div className="flex aspect-[420/270] w-full items-center justify-center overflow-hidden">
         <img
           src={tile.src}
           alt={tile.alt}
@@ -18,11 +18,11 @@ function MarqueeCard({ tile }: { tile: MarqueeTile }) {
           className="h-full w-full object-contain transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
         />
       </div>
-      <figcaption className="flex items-center justify-between gap-2 border-t border-[#303030]/70 bg-[#171717]/95 px-3.5 py-2">
-        <span className="truncate text-xs font-medium text-[#F5F5F5]">
+      <figcaption className="flex items-center justify-between gap-2 px-3.5 py-2.5">
+        <span className="truncate text-xs font-medium text-fg">
           {tile.title}
         </span>
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A0A0A0]">
+        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-fg/55 group-hover:text-accent transition-colors">
           {tile.category}
         </span>
       </figcaption>
@@ -53,16 +53,16 @@ export function MarqueeSection() {
     <section
       ref={sectionRef}
       aria-label="Visual portfolio showcase strip"
-      className="relative overflow-hidden border-y border-[#303030]/70 bg-[#0C0C0C] py-12 sm:py-16 lg:py-20"
+      className="relative overflow-hidden py-12 sm:py-16 lg:py-20"
     >
       <div className="section-container mb-6 sm:mb-8 flex items-center justify-between gap-4">
-        <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#A0A0A0]">
-          VISUAL INDEX — INTERFACES &amp; DESIGN STUDIES
+        <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-accent">
+          [VISUAL INDEX — INTERFACES &amp; DESIGN STUDIES]
         </span>
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[#777C83] sm:hidden">
+        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-fg/45 sm:hidden">
           SWIPE →
         </span>
-        <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.16em] text-[#777C83]">
+        <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.16em] text-fg/45">
           SCROLL TO EXPLORE
         </span>
       </div>

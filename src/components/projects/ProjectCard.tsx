@@ -43,32 +43,39 @@ export function ProjectCard({
       <motion.article
         style={enableStacking ? { scale } : undefined}
         className={cn(
-          'origin-top rounded-2xl border border-[#303030] bg-[#141414] transition-colors duration-300',
+          'relative origin-top rounded-[6px] bg-bg',
           isPrimary
-            ? 'p-6 sm:p-8 lg:p-10 shadow-[0_24px_80px_rgba(0,0,0,0.65)]'
-            : 'p-5 sm:p-7 lg:p-8 bg-[#121212] shadow-[0_20px_60px_rgba(0,0,0,0.55)]'
+            ? 'p-6 sm:p-8 lg:p-10'
+            : 'p-5 sm:p-7 lg:p-8'
         )}
       >
+        {/* Subtle surface wash inside card without shadows or glass */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[6px] bg-fg/[0.025]"
+        />
+
         <div
           className={cn(
-            'grid grid-cols-1 gap-8 lg:items-stretch',
+            'relative z-10 grid grid-cols-1 gap-8 lg:items-stretch',
             isPrimary ? 'lg:grid-cols-12 lg:gap-10' : 'lg:grid-cols-12 lg:gap-8'
           )}
         >
           {/* Left Meta Column */}
-          <div
-            className={cn(
-              'flex flex-col justify-between gap-6',
-              isPrimary ? 'lg:col-span-5' : 'lg:col-span-5'
-            )}
-          >
+          <div className="flex flex-col justify-between gap-6 lg:col-span-5">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4FA52]">
-                  {project.number} — {project.category}
-                </span>
+                <div className="flex items-baseline gap-3">
+                  <span className="font-display text-3xl font-black leading-none tracking-[-0.04em] text-accent">
+                    {project.number}
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-fg/55">
+                    // {project.category}
+                  </span>
+                </div>
+
                 {project.status && (
-                  <span className="rounded-full border border-[#303030] bg-[#171717] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5F5F5]">
+                  <span className="rounded-[3px] border border-accent/35 bg-accent/[0.08] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-accent">
                     {project.status}
                   </span>
                 )}
@@ -76,7 +83,7 @@ export function ProjectCard({
 
               <h3
                 className={cn(
-                  'mt-4 font-display font-black uppercase tracking-[-0.045em] leading-[0.92] text-[#F5F5F5]',
+                  'mt-4 font-display font-black uppercase tracking-[-0.045em] leading-[0.92] text-fg',
                   isPrimary
                     ? 'text-[clamp(2.35rem,4.4vw,4rem)]'
                     : 'text-[clamp(1.95rem,3.4vw,3rem)]'
@@ -85,13 +92,13 @@ export function ProjectCard({
                 {project.name}
               </h3>
 
-              <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-[#A0A0A0]">
+              <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-fg/55">
                 {project.tagline}
               </p>
 
               <p
                 className={cn(
-                  'mt-5 leading-relaxed text-[#A0A0A0]',
+                  'mt-5 leading-relaxed text-fg/70',
                   isPrimary ? 'text-base md:text-[17px]' : 'text-sm md:text-base'
                 )}
               >
@@ -106,7 +113,7 @@ export function ProjectCard({
                   {project.technologies.map((tech) => (
                     <li
                       key={tech}
-                      className="rounded-md border border-[#303030] bg-[#171717] px-2.5 py-1 font-mono text-[11px] text-[#F5F5F5]/90"
+                      className="rounded-[3px] border border-fg/15 bg-fg/[0.03] px-2.5 py-1 font-mono text-[11px] text-fg/85"
                     >
                       {tech}
                     </li>
@@ -116,7 +123,7 @@ export function ProjectCard({
             </div>
 
             {/* Action Buttons: automatically hide unavailable URLs */}
-            <div className="flex flex-wrap items-center gap-3 border-t border-[#303030]/70 pt-6">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               {project.links.live && (
                 <Button
                   href={project.links.live}
@@ -170,9 +177,9 @@ export function ProjectCard({
           {/* Right Three-Image Composition */}
           <div className="lg:col-span-7">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:gap-4 h-full">
-              {/* Primary screenshot first on mobile so users see the main UI immediately */}
-              <figure className="group relative order-1 flex flex-col overflow-hidden rounded-xl border border-[#303030] bg-[#0C0C0C] sm:order-2 sm:col-span-7">
-                <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#0F0F0F]">
+              {/* Primary screenshot first on mobile */}
+              <figure className="group/img relative order-1 flex flex-col overflow-hidden rounded-[4px] bg-bg sm:order-2 sm:col-span-7">
+                <div className="relative flex flex-1 items-center justify-center overflow-hidden">
                   <img
                     src={project.images.primary.src}
                     alt={project.images.primary.alt}
@@ -180,14 +187,14 @@ export function ProjectCard({
                     height={project.images.primary.height}
                     loading="lazy"
                     className={cn(
-                      'h-auto w-full object-contain transition-transform duration-500 ease-editorial group-hover:scale-[1.02]',
+                      'h-auto w-full object-contain transition-transform duration-500 ease-editorial group-hover/img:scale-[1.025]',
                       isPrimary ? 'max-h-[420px]' : 'max-h-[360px]'
                     )}
                   />
                 </div>
-                <figcaption className="flex items-center justify-between border-t border-[#303030]/60 bg-[#171717]/90 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A0A0A0]">
+                <figcaption className="flex items-center justify-between px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-fg/60">
                   <span>{project.images.primary.label}</span>
-                  <ArrowUpRight className="h-3 w-3 text-[#D4FA52]" aria-hidden="true" />
+                  <ArrowUpRight className="h-3 w-3 text-accent" aria-hidden="true" />
                 </figcaption>
               </figure>
 
@@ -197,19 +204,19 @@ export function ProjectCard({
                   (img) => (
                     <figure
                       key={img.src}
-                      className="group relative flex flex-col overflow-hidden rounded-xl border border-[#303030] bg-[#0C0C0C]"
+                      className="group/img relative flex flex-col overflow-hidden rounded-[4px] bg-bg"
                     >
-                      <div className="flex flex-1 items-center justify-center overflow-hidden bg-[#0F0F0F]">
+                      <div className="flex flex-1 items-center justify-center overflow-hidden">
                         <img
                           src={img.src}
                           alt={img.alt}
                           width={img.width}
                           height={img.height}
                           loading="lazy"
-                          className="h-auto w-full object-contain transition-transform duration-500 ease-editorial group-hover:scale-[1.02]"
+                          className="h-auto w-full object-contain transition-transform duration-500 ease-editorial group-hover/img:scale-[1.025]"
                         />
                       </div>
-                      <figcaption className="border-t border-[#303030]/60 bg-[#171717]/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A0A0A0]">
+                      <figcaption className="px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-fg/60">
                         {img.label}
                       </figcaption>
                     </figure>

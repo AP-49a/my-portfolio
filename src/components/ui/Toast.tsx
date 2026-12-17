@@ -39,17 +39,17 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           {toast && (
             <motion.div
               key={toast.id}
-              initial={{ opacity: 0, y: 16, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.96 }}
-              transition={{ duration: 0.22, ease: [0.25, 0.1, 0.25, 1] }}
-              className="pointer-events-auto flex items-center gap-3 rounded-full border border-[#303030] bg-[#171717]/95 px-4 py-2.5 text-xs font-medium text-[#F5F5F5] shadow-2xl backdrop-blur-md"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+              className="pointer-events-auto flex items-center gap-3 rounded-[4px] border border-fg/20 bg-bg px-4 py-2.5 text-xs font-medium text-fg"
             >
               <span
                 className={
                   toast.tone === 'accent'
-                    ? 'flex h-5 w-5 items-center justify-center rounded-full bg-[#D4FA52] text-[#111111]'
-                    : 'flex h-5 w-5 items-center justify-center rounded-full bg-[#303030] text-[#F5F5F5]'
+                    ? 'flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] bg-accent text-bg'
+                    : 'flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] bg-fg/15 text-fg'
                 }
                 aria-hidden="true"
               >

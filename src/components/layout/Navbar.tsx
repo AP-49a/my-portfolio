@@ -16,7 +16,7 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ] as const;
 
-const TRACKED_SECTIONS = ['hero', 'about', 'work', 'design', 'experience', 'contact'];
+const TRACKED_SECTIONS = NAV_ITEMS.map(({ id }) => id);
 
 interface NavbarProps {
   currentPath: string;
@@ -26,10 +26,10 @@ export function Navbar({ currentPath }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
-  const activeSection = useActiveSection(TRACKED_SECTIONS);
   const { showToast } = useToast();
 
   const isHome = currentPath === '/' || currentPath === '';
+  const activeSection = useActiveSection(TRACKED_SECTIONS, isHome);
 
   useEffect(() => {
     const onScroll = () => {
@@ -114,14 +114,14 @@ export function Navbar({ currentPath }: NavbarProps) {
   return (
     <>
       <motion.header
-        initial={prefersReducedMotion ? false : { opacity: 0, y: -14 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
+        transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
         className={cn(
           'fixed left-0 right-0 top-0 z-50 transition-all duration-300',
           scrolled
-            ? 'border-b border-[#303030]/80 bg-[#0C0C0C]/90 py-3 backdrop-blur-md'
-            : 'border-b border-transparent bg-transparent py-5'
+            ? 'bg-bg/95 py-3'
+            : 'bg-transparent py-5'
         )}
       >
         <div className="section-container flex items-center justify-between gap-4">
@@ -129,11 +129,11 @@ export function Navbar({ currentPath }: NavbarProps) {
           <button
             type="button"
             onClick={handleLogoClick}
-            className="font-display text-xl md:text-2xl font-black tracking-[-0.04em] text-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4FA52] rounded-sm"
+            className="font-display text-xl md:text-2xl font-black tracking-[-0.04em] text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-[2px]"
             aria-label="Ankan Paul — Home"
           >
             {personalInfo.wordmark}
-            <span className="text-[#D4FA52]">.</span>
+            <span className="text-accent">.</span>
           </button>
 
           {/* Center: Desktop Nav */}
@@ -142,7 +142,7 @@ export function Navbar({ currentPath }: NavbarProps) {
             className="hidden md:flex items-center gap-8"
           >
             {NAV_ITEMS.map((item) => {
-              const isActive = isHome && activeSection === item.id;
+              const isActive = activeSection === item.id;
               return (
                 <a
                   key={item.id}
@@ -155,8 +155,8 @@ export function Navbar({ currentPath }: NavbarProps) {
                   className={cn(
                     'group relative py-1 text-sm font-medium tracking-tight transition-colors duration-200',
                     isActive
-                      ? 'text-[#F5F5F5]'
-                      : 'text-[#A0A0A0] hover:text-[#F5F5F5]'
+                      ? 'text-accent'
+                      : 'text-fg/65 hover:text-fg'
                   )}
                 >
                   <span className="relative block overflow-hidden">
@@ -165,14 +165,14 @@ export function Navbar({ currentPath }: NavbarProps) {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 block translate-y-full text-[#D4FA52] transition-transform duration-300 ease-editorial group-hover:translate-y-0"
+                      className="absolute inset-0 block translate-y-full text-accent transition-transform duration-300 ease-editorial group-hover:translate-y-0"
                     >
                       {item.label}
                     </span>
                   </span>
                   <span
                     className={cn(
-                      'absolute bottom-0 left-0 h-[1.5px] bg-[#D4FA52] transition-all duration-300',
+                      'absolute bottom-0 left-0 h-[1.5px] bg-accent transition-all duration-300',
                       isActive ? 'w-full' : 'w-0 group-hover:w-full'
                     )}
                   />
@@ -186,7 +186,7 @@ export function Navbar({ currentPath }: NavbarProps) {
             <button
               type="button"
               onClick={handleResumeClick}
-              className="group hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#303030] bg-[#171717]/70 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.12em] text-[#F5F5F5] transition-colors duration-200 hover:border-[#D4FA52] hover:text-[#D4FA52]"
+              className="group hidden sm:inline-flex items-center gap-1.5 rounded-[4px] border border-fg/20 bg-fg/[0.03] px-4 py-1.5 text-xs font-mono uppercase tracking-[0.12em] text-fg transition-colors duration-200 hover:border-accent hover:text-accent"
             >
               <span>Résumé</span>
               <ArrowUpRight
@@ -201,7 +201,7 @@ export function Navbar({ currentPath }: NavbarProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#303030] bg-[#171717]/80 text-[#F5F5F5] transition-colors hover:border-[#D4FA52] md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-fg/20 bg-fg/[0.03] text-fg transition-colors hover:border-accent hover:text-accent md:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -224,8 +224,8 @@ export function Navbar({ currentPath }: NavbarProps) {
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#0C0C0C] px-6 pb-8 pt-24 md:hidden"
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-bg px-6 pb-8 pt-24 md:hidden"
           >
             <nav aria-label="Mobile section links" className="flex flex-col gap-2">
               {NAV_ITEMS.map((item, idx) => (
@@ -236,26 +236,27 @@ export function Navbar({ currentPath }: NavbarProps) {
                     e.preventDefault();
                     handleSectionLink(item.id);
                   }}
-                  className="flex min-h-[56px] items-baseline justify-between border-b border-[#303030]/70 py-3.5 font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#F5F5F5] transition-colors active:text-[#D4FA52] hover:text-[#D4FA52]"
+                  aria-current={activeSection === item.id ? 'location' : undefined}
+                  className="flex min-h-[56px] items-baseline justify-between py-3.5 font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-fg transition-colors active:text-accent hover:text-accent aria-[current=location]:text-accent"
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono text-xs text-[#A0A0A0]">
-                    0{idx + 1}
+                  <span className="font-mono text-xs text-accent">
+                    [0{idx + 1}]
                   </span>
                 </a>
               ))}
             </nav>
 
-            <div className="flex flex-col gap-4 border-t border-[#303030] pt-6">
+            <div className="flex flex-col gap-4 pt-8">
               <button
                 type="button"
                 onClick={handleResumeClick}
-                className="inline-flex w-full items-center justify-between rounded-full bg-[#D4FA52] px-5 py-3.5 text-sm font-semibold text-[#111111]"
+                className="inline-flex min-h-[48px] w-full items-center justify-between rounded-[4px] bg-accent px-5 py-3.5 text-sm font-semibold text-bg"
               >
                 <span>Résumé</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A0A0A0]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg/55">
                 {personalInfo.locationLabel}
               </p>
             </div>

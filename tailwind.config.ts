@@ -5,15 +5,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: '#0C0C0C',
-        surface: '#171717',
-        'surface-elevated': '#1E1E1E',
-        'text-primary': '#F5F5F5',
-        'text-secondary': '#A0A0A0',
-        accent: '#D4FA52',
-        border: '#303030',
-        'light-section': '#F1F1ED',
-        'dark-text': '#111111',
+        bg: 'rgb(var(--bg-rgb) / <alpha-value>)',
+        fg: 'rgb(var(--fg-rgb) / <alpha-value>)',
+        accent: 'rgb(var(--accent-rgb) / <alpha-value>)',
       },
       fontFamily: {
         display: ['Kanit', 'sans-serif'],
@@ -21,8 +15,8 @@ const config: Config = {
         mono: ['JetBrains Mono', 'monospace'],
       },
       borderRadius: {
-        card: '16px',
-        section: '24px',
+        card: '6px',
+        control: '4px',
       },
       transitionTimingFunction: {
         editorial: 'cubic-bezier(0.25, 0.1, 0.25, 1)',

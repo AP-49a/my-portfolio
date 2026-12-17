@@ -3,11 +3,9 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'reac
 import { cn } from '../../utils/cn';
 
 type ButtonVariant = 'primary' | 'secondary' | 'text';
-type ButtonSurface = 'dark' | 'light';
 
 interface BaseProps {
   variant?: ButtonVariant;
-  surface?: ButtonSurface;
   children: ReactNode;
   icon?: ReactNode;
   showArrow?: boolean;
@@ -26,29 +24,21 @@ type ButtonAsLink = BaseProps &
 
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
-function getVariantClasses(variant: ButtonVariant, surface: ButtonSurface): string {
+function getVariantClasses(variant: ButtonVariant): string {
   if (variant === 'primary') {
-    return 'min-h-[44px] bg-[#D4FA52] text-[#111111] border border-[#D4FA52] hover:bg-[#e1ff78] hover:border-[#e1ff78] px-5 py-2.5 rounded-full font-medium';
+    return 'min-h-[44px] bg-accent text-bg border border-accent hover:bg-fg hover:border-fg px-5 py-2.5 rounded-[4px] font-semibold';
   }
 
   if (variant === 'secondary') {
-    if (surface === 'light') {
-      return 'min-h-[44px] bg-transparent text-[#111111] border border-[#111111]/25 hover:border-[#111111] hover:bg-[#111111]/5 px-5 py-2.5 rounded-full font-medium';
-    }
-    return 'min-h-[44px] bg-transparent text-[#F5F5F5] border border-[#303030] hover:border-[#D4FA52] hover:text-[#D4FA52] px-5 py-2.5 rounded-full font-medium';
+    return 'min-h-[44px] bg-fg/[0.025] text-fg border border-fg/20 hover:border-accent hover:text-accent hover:bg-accent/[0.08] px-5 py-2.5 rounded-[4px] font-medium';
   }
 
-  // Text variant
-  if (surface === 'light') {
-    return 'bg-transparent text-[#111111] hover:text-[#111111]/75 px-0 py-1 font-medium';
-  }
-  return 'bg-transparent text-[#F5F5F5] hover:text-[#D4FA52] px-0 py-1 font-medium';
+  return 'bg-transparent text-fg hover:text-accent px-0 py-1 font-medium';
 }
 
 export function Button(props: ButtonProps) {
   const {
     variant = 'primary',
-    surface = 'dark',
     children,
     icon,
     showArrow = false,
@@ -58,7 +48,7 @@ export function Button(props: ButtonProps) {
 
   const baseClasses =
     'group inline-flex items-center justify-center gap-2 text-sm tracking-tight transition-colors duration-200 cursor-pointer select-none whitespace-nowrap';
-  const classes = cn(baseClasses, getVariantClasses(variant, surface), className);
+  const classes = cn(baseClasses, getVariantClasses(variant), className);
 
   const arrowEl = showArrow ? (
     <ArrowUpRight
@@ -71,7 +61,6 @@ export function Button(props: ButtonProps) {
     const {
       href,
       variant: _v,
-      surface: _s,
       icon: _i,
       showArrow: _sa,
       className: _c,

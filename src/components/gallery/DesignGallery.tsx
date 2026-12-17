@@ -59,10 +59,10 @@ export function DesignGallery() {
                 setLightboxIndex(null);
               }}
               className={cn(
-                'min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-[0.1em] transition-colors duration-200',
+                'min-h-[40px] shrink-0 whitespace-nowrap rounded-[4px] border px-4 py-2 font-mono text-xs uppercase tracking-[0.1em] transition-colors duration-200',
                 isActive
-                  ? 'border-[#D4FA52] bg-[#D4FA52] text-[#111111] font-semibold'
-                  : 'border-[#303030] bg-transparent text-[#A0A0A0] hover:border-[#F5F5F5]/40 hover:text-[#F5F5F5]'
+                  ? 'border-accent bg-accent text-bg font-semibold'
+                  : 'border-fg/15 bg-fg/[0.02] text-fg/65 hover:border-accent/50 hover:text-fg'
               )}
             >
               {category}
@@ -86,7 +86,7 @@ export function DesignGallery() {
             <button
               type="button"
               onClick={() => setLightboxIndex(index)}
-              className="relative block w-full overflow-hidden rounded-2xl border border-[#303030]/80 bg-[#141414] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4FA52]"
+              className="relative block w-full overflow-hidden rounded-[6px] bg-fg/[0.02] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               aria-label={`Open ${work.title} (${work.category}) in lightbox`}
             >
               <img
@@ -98,23 +98,23 @@ export function DesignGallery() {
                 className="w-full h-auto object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
               />
               {work.gallery && work.gallery.length > 1 && (
-                <span className="absolute left-3 top-3 rounded-full border border-[#303030] bg-[#0C0C0C]/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#D4FA52]">
+                <span className="absolute left-3 top-3 rounded-[3px] border border-accent/40 bg-bg/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-accent">
                   {work.gallery.length} Works
                 </span>
               )}
               <span
                 aria-hidden="true"
-                className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#303030] bg-[#0C0C0C]/80 text-[#F5F5F5] opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100"
+                className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-fg/20 bg-bg/85 text-fg opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100"
               >
                 <Expand className="h-3.5 w-3.5" />
               </span>
             </button>
 
             <figcaption className="mt-2.5 flex items-baseline justify-between gap-3 px-1">
-              <span className="text-sm font-medium text-[#F5F5F5]">
+              <span className="text-sm font-medium text-fg">
                 {work.title}
               </span>
-              <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-[#A0A0A0]">
+              <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-fg/55">
                 {work.category}
               </span>
             </figcaption>

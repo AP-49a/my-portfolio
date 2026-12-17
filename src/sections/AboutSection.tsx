@@ -1,13 +1,25 @@
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { useRef } from 'react';
 import { AnimatedText } from '../components/animations/AnimatedText';
 import { FadeIn } from '../components/animations/FadeIn';
 import { Button } from '../components/ui/Button';
 import { SectionHeading } from '../components/ui/SectionHeading';
+import { CrosshairMark } from '../components/ui/TechnicalMarks';
 import { useToast } from '../components/ui/toastContext';
 import { personalInfo } from '../data/personal';
+import { usePrefersReducedMotion } from '../hooks/useReducedMotion';
 
 export function AboutSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
   const { showToast } = useToast();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const watermarkY = useTransform(scrollYProgress, [0, 1], [-24, 24]);
 
   const handleResumeClick = () => {
     if (personalInfo.links.resume) {
@@ -22,39 +34,52 @@ export function AboutSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="about"
       aria-labelledby="about-heading"
-      className="relative flex min-h-[70svh] sm:min-h-[85svh] items-center overflow-hidden bg-[#0C0C0C] py-16 sm:py-28 lg:py-32"
+      className="relative flex min-h-[70svh] sm:min-h-[85svh] items-center overflow-hidden py-16 sm:py-28 lg:py-32"
     >
-      {/* Restrained Monochromatic Peripheral Decorative Motifs (never overlapping readable text) */}
+      {/* Subtle Oversized Background Index with Parallax */}
+      <motion.span
+        aria-hidden="true"
+        style={prefersReducedMotion ? undefined : { y: watermarkY }}
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none font-display text-[clamp(10rem,28vw,24rem)] font-black leading-none tracking-[-0.06em] text-fg/[0.025]"
+      >
+        01
+      </motion.span>
+
+      {/* Restrained Monochromatic Peripheral Technical Motifs */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 hidden xl:block"
       >
         {/* Top Left: Code Brackets Motif */}
-        <div className="absolute left-10 top-20 flex flex-col gap-1 font-mono text-xs text-[#303030]">
-          <span className="text-2xl font-light tracking-tighter text-[#303030]">
-            {'{ / }'}
-          </span>
+        <div className="absolute left-10 top-20 flex flex-col gap-1 font-mono text-xs text-fg/25">
+          <div className="flex items-center gap-2">
+            <CrosshairMark className="text-accent/50" />
+            <span className="text-2xl font-light tracking-tighter text-fg/30">
+              {'{ / }'}
+            </span>
+          </div>
           <span className="text-[10px] uppercase tracking-[0.2em]">
             SYNTAX · STRUCTURE
           </span>
         </div>
 
         {/* Top Right: Minimal Terminal Window Motif */}
-        <div className="absolute right-10 top-24 w-48 rounded-lg border border-[#303030]/70 bg-[#121212]/70 p-3">
+        <div className="absolute right-10 top-24 w-48 rounded-[4px] border border-fg/15 bg-fg/[0.02] p-3">
           <div className="mb-2 flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#303030]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#303030]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#303030]" />
+            <span className="h-1.5 w-1.5 bg-accent/70" />
+            <span className="h-1.5 w-1.5 bg-fg/25" />
+            <span className="h-1.5 w-1.5 bg-fg/25" />
           </div>
-          <p className="font-mono text-[10px] text-[#777C83]">$ whoami</p>
-          <p className="font-mono text-[10px] text-[#A0A0A0]">ankan-paul</p>
+          <p className="font-mono text-[10px] text-fg/45">$ whoami</p>
+          <p className="font-mono text-[10px] text-fg/75">ankan-paul</p>
         </div>
 
         {/* Bottom Left: Abstract Circuit Pattern */}
         <svg
-          className="absolute bottom-16 left-10 h-28 w-44 text-[#303030]/80"
+          className="absolute bottom-16 left-10 h-28 w-44 text-fg/20"
           viewBox="0 0 180 110"
           fill="none"
         >
@@ -68,7 +93,7 @@ export function AboutSection() {
             stroke="currentColor"
             strokeWidth="1"
           />
-          <circle cx="130" cy="68" r="3" stroke="currentColor" strokeWidth="1" />
+          <circle cx="130" cy="68" r="3" stroke="#A78BFA" strokeWidth="1" />
           <circle cx="152" cy="32" r="3" stroke="currentColor" strokeWidth="1" />
           <circle cx="10" cy="90" r="2.5" fill="currentColor" />
           <circle cx="10" cy="52" r="2.5" fill="currentColor" />
@@ -76,12 +101,12 @@ export function AboutSection() {
 
         {/* Bottom Right: Design Selection Cursor Motif */}
         <div className="absolute bottom-16 right-12 flex flex-col items-end gap-2">
-          <div className="relative h-14 w-32 border border-dashed border-[#303030]/80">
-            <span className="absolute -left-1 -top-1 h-2 w-2 border border-[#777C83] bg-[#0C0C0C]" />
-            <span className="absolute -right-1 -top-1 h-2 w-2 border border-[#777C83] bg-[#0C0C0C]" />
-            <span className="absolute -bottom-1 -left-1 h-2 w-2 border border-[#777C83] bg-[#0C0C0C]" />
-            <span className="absolute -bottom-1 -right-1 h-2 w-2 border border-[#777C83] bg-[#0C0C0C]" />
-            <span className="flex h-full items-center justify-center font-mono text-[10px] uppercase tracking-[0.16em] text-[#777C83]">
+          <div className="relative h-14 w-32 border border-dashed border-fg/20">
+            <span className="absolute -left-1 -top-1 h-2 w-2 border border-accent bg-bg" />
+            <span className="absolute -right-1 -top-1 h-2 w-2 border border-fg/50 bg-bg" />
+            <span className="absolute -bottom-1 -left-1 h-2 w-2 border border-fg/50 bg-bg" />
+            <span className="absolute -bottom-1 -right-1 h-2 w-2 border border-accent bg-bg" />
+            <span className="flex h-full items-center justify-center font-mono text-[10px] uppercase tracking-[0.16em] text-fg/45">
               GRID · 12 COL
             </span>
           </div>
@@ -94,9 +119,8 @@ export function AboutSection() {
             <div id="about-heading">
               <SectionHeading
                 title="ABOUT ME."
-                number="01 / PROFILE"
+                label="[01 — ABOUT]"
                 align="center"
-                variant="metallic"
               />
             </div>
           </FadeIn>
@@ -106,7 +130,7 @@ export function AboutSection() {
               <AnimatedText
                 key={index}
                 text={paragraph}
-                className="text-lg sm:text-2xl md:text-[1.65rem] font-medium leading-[1.48] tracking-[-0.015em] text-[#F5F5F5]"
+                className="text-lg sm:text-2xl md:text-[1.65rem] font-medium leading-[1.48] tracking-[-0.015em] text-fg"
               />
             ))}
           </div>

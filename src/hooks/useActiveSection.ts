@@ -1,39 +1,51 @@
 import { useEffect, useState } from 'react';
 
-export function useActiveSection(sectionIds: string[]): string {
-  const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? 'hero');
+export function useActiveSection(sectionIds: readonly string[], enabled: boolean): string | null {
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || sectionIds.length === 0) return;
+    if (!enabled) return;
 
-    const elements = sectionIds
+    const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0) return;
 
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0 && visible[0].target.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -45% 0px',
-        threshold: [0.1, 0.25, 0.5],
+    let frame: number | null = null;
+    const update = () => {
+      frame = null;
+      // Track the last section to pass a reading line below the fixed header.
+      const readingLine = Math.max(88, Math.min(window.innerHeight * 0.2, 160));
+      let nextId: string | null = null;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > readingLine) break;
+        nextId = section.id;
       }
-    );
 
-    for (const el of elements) {
-      observer.observe(el);
-    }
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll > 0 && window.scrollY >= maxScroll - 1) {
+        nextId = sections[sections.length - 1].id;
+      }
+      setActiveId(nextId);
+    };
 
-    return () => observer.disconnect();
-  }, [sectionIds]);
+    const scheduleUpdate = () => {
+      if (frame === null) frame = window.requestAnimationFrame(update);
+    };
 
-  return activeId;
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    const observer = new ResizeObserver(scheduleUpdate);
+    for (const section of sections) observer.observe(section);
+    scheduleUpdate();
+
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      observer.disconnect();
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
+  }, [enabled, sectionIds]);
+
+  return enabled ? activeId : null;
 }

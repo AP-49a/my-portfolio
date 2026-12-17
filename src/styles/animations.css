@@ -12,14 +12,82 @@
   }
 }
 
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCounterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
 .animate-scroll-line {
   animation: scrollLine 2.1s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
 }
 
+.animate-orbit {
+  animation: orbitSpin 36s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitCounterSpin 36s linear infinite;
+}
+
+.orbit-wrapper:hover .animate-orbit,
+.orbit-wrapper:hover .animate-orbit-reverse {
+  animation-play-state: paused;
+}
+
+.pointer-ripple {
+  position: absolute;
+  width: 9rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(var(--accent-rgb) / 0.32);
+  border-radius: 50%;
+  animation: pointer-ripple 800ms cubic-bezier(0.18, 0.6, 0.3, 1) both;
+}
+
+.pointer-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  border: 1px solid rgb(var(--accent-rgb) / 0.17);
+  border-radius: inherit;
+}
+
+@keyframes pointer-ripple {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.22);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-scroll-line {
+  .pointer-ripple {
+    visibility: hidden;
+  }
+
+  .animate-scroll-line,
+  .animate-orbit,
+  .animate-orbit-reverse {
     animation: none;
     transform: none;
+  }
+
+  .animate-scroll-line {
     opacity: 0.8;
   }
 }
