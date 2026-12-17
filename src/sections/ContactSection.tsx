@@ -36,7 +36,7 @@ export function ContactSection() {
       onPointerLeave={(event) => event.currentTarget.style.removeProperty('--contact-x')}
     >
       <div className="section-container">
-        <div className="contact-meta studio-mono"><span className="studio-index">07 / CONTACT</span></div>
+        <div className="contact-meta studio-mono"><span className="studio-index">05 / CONTACT</span></div>
         <h2 id="contact-heading">Let’s make<br /><span>something.</span></h2>
         <div className="contact-actions">
           {email && <div className="contact-email">

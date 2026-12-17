@@ -27,7 +27,6 @@ export interface PersonalConfig {
   about: {
     paragraphs: string[];
   };
-  exploringStatusLabel: string;
 }
 
 export const personalInfo: PersonalConfig = {
@@ -62,5 +61,4 @@ export const personalInfo: PersonalConfig = {
       "I believe the best products are built when technical functionality meets thoughtful design. I'm constantly experimenting, learning and turning ideas into something people can actually use.",
     ],
   },
-  exploringStatusLabel: 'CURRENTLY EXPLORING',
 };

@@ -17,7 +17,7 @@ export const designWorks: DesignWork[] = [
     category: 'Event Creatives',
     context: 'IgniteX · Techno-Management Community (RCCIIT)',
     description:
-      'Event visual direction, promotional poster, community banner, and appreciation certificate created for IgniteX and Genesis EP 1: LocalHost.dev.',
+      'Poster, banner, and certificate for IgniteX’s LocalHost.dev event.',
     image: '/images/designs/ignitex-creative.webp',
     alt: 'IgniteX presents LocalHost.dev event poster graphic design',
     aspectRatio: 'portrait',
@@ -54,7 +54,7 @@ export const designWorks: DesignWork[] = [
     category: 'Poster Design',
     context: 'IE(I) Student Chapter — Dept. of IT, RCCIIT',
     description:
-      'Promotional posters, timeline graphics, and spotlight creatives designed for Iceberg Cosmos (Iceberg Hacks) under the IE(I) Student Chapter at RCCIIT.',
+      'Promotional artwork and timeline graphics for Iceberg Cosmos.',
     image: '/images/designs/iei-poster.webp',
     alt: 'IE(I) Student Chapter RCCIIT Iceberg Cosmos Freshers Edition Phase II poster',
     aspectRatio: 'portrait',
@@ -91,7 +91,7 @@ export const designWorks: DesignWork[] = [
     category: 'Graphic Design',
     context: 'Personal Exploration · Tribute & Editorial Posters',
     description:
-      'Self-initiated poster series exploring cinematic framing, expressive typography, and editorial storytelling across Spider-Man, Arijit Singh, and MS Dhoni.',
+      'Tribute posters for Spider-Man, Arijit Singh, and MS Dhoni.',
     image: '/images/designs/personal-portfolio-posters.webp',
     alt: 'Spider-Man editorial tribute poster design',
     aspectRatio: 'portrait',
@@ -128,7 +128,7 @@ export const designWorks: DesignWork[] = [
     category: 'Poster Design',
     context: 'AlphaBeta Academy · Promotional & Event Creatives',
     description:
-      'Course launch poster and invigilator identity graphic designed for AlphaBeta Academy.',
+      'A course launch poster and invigilator pass.',
     image: '/images/designs/alphabeta-academy-posters.webp',
     alt: 'AlphaBeta Academy Class X batch promotional poster',
     aspectRatio: 'landscape',

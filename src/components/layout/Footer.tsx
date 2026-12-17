@@ -1,5 +1,4 @@
 import { ArrowUp } from 'lucide-react';
-import { KolkataClock } from '../ui/KolkataClock';
 import { personalInfo } from '../../data/personal';
 
 const currentYear = new Date().getFullYear();
@@ -9,7 +8,6 @@ export function Footer() {
     <footer className="studio-footer">
       <div className="section-container studio-mono">
         <a href="/#hero" className="studio-wordmark" aria-label="Ankan Paul home">ANKAN<span>.</span></a>
-        <KolkataClock />
         <div className="studio-socials">
           <a href={personalInfo.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
           {personalInfo.links.linkedin && <a href={personalInfo.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}

@@ -1,8 +1,9 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { KolkataClock } from '../components/ui/KolkataClock';
+import { ToolOrbit } from '../components/ui/ToolOrbit';
 import { personalInfo } from '../data/personal';
 import { usePrefersReducedMotion } from '../hooks/useReducedMotion';
 
@@ -19,7 +20,7 @@ export function HeroSection() {
   const current = useRef(0);
   const frame = useRef(0);
   const [mode, setMode] = useState<number>(0);
-  const [bengali, setBengali] = useState(false);
+  const [bengali, setBengali] = useState<boolean | null>(null);
   const [portraitFailed, setPortraitFailed] = useState(false);
   const reduced = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: stage, offset: ['start start', 'end start'] });
@@ -64,37 +65,38 @@ export function HeroSection() {
       </div>
 
       <motion.h1 id="hero-name" aria-label={personalInfo.name} className="hero-name" style={reduced ? undefined : { x: titleX }}>
-        <button type="button" className="hero-name-swap" data-bengali={bengali}
-          aria-label="Ankan, show Bengali spelling" aria-pressed={bengali}
+        <button type="button" className="hero-name-swap" data-bengali={bengali ?? 'preview'}
+          aria-label="Ankan, toggle Bengali spelling" aria-pressed={bengali === true}
           onClick={() => setBengali((current) => !current)}
+          onBlur={() => setBengali((current) => current === false ? null : current)}
+          onPointerLeave={(event) => {
+            if (event.pointerType === 'mouse') setBengali((current) => current === false ? null : current);
+          }}
         >
           <span>Ankan</span><span aria-hidden="true" lang="bn">অঙ্কন</span>
         </button>{' '}<span>Paul</span>
       </motion.h1>
 
       <div className="hero-discipline hero-discipline-dev">
-        <span className="studio-mono">01 / ENGINEERING</span>
         <span>Developer</span>
       </div>
       <div className="hero-discipline hero-discipline-design">
-        <span className="studio-mono">02 / VISUAL PRACTICE</span>
         <span>Designer</span>
       </div>
 
       <motion.div
-        className="hero-portrait"
-        style={{
-          '--portrait-image': `url("${personalInfo.portrait.src}")`,
-          ...(reduced ? {} : { y: portraitY }),
-        } as CSSProperties}
+        className="hero-portrait-scene"
+        style={reduced ? undefined : { y: portraitY }}
       >
-        {personalInfo.portrait.available && !portraitFailed && (
-          <>
-            <img src={personalInfo.portrait.src} alt={personalInfo.portrait.alt} width={680} height={997} fetchPriority="high" onError={() => setPortraitFailed(true)} />
-            <div className="hero-halftone" aria-hidden="true" />
-            <div className="hero-pixel-grid" aria-hidden="true" />
-          </>
-        )}
+        <ToolOrbit>
+          {personalInfo.portrait.available && !portraitFailed && (
+            <div className="hero-portrait" style={{ '--portrait-image': `url("${personalInfo.portrait.src}")` } as CSSProperties}>
+              <img src={personalInfo.portrait.src} alt={personalInfo.portrait.alt} width={680} height={997} fetchPriority="high" onError={() => setPortraitFailed(true)} />
+              <div className="hero-halftone" aria-hidden="true" />
+              <div className="hero-pixel-grid" aria-hidden="true" />
+            </div>
+          )}
+        </ToolOrbit>
       </motion.div>
 
       <div className="hero-annotations-dev studio-mono" aria-hidden="true">
@@ -109,13 +111,9 @@ export function HeroSection() {
       <motion.div className="hero-bottom" style={reduced ? undefined : { opacity: supportOpacity }}>
         <div className="hero-intro">
           <strong>Hey, I’m Ankan.</strong>
-          <p>I build software, design visuals<br className="hidden sm:block" /> and experiment with technology.</p>
+          <p>I build software and design visuals.</p>
         </div>
         <a className="hero-scroll studio-mono" href="#work"><ArrowDown size={15} /> <span>Selected work</span></a>
-        <div className="studio-socials">
-          <a href={personalInfo.links.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={14} /></a>
-          {personalInfo.links.linkedin && <a href={personalInfo.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={14} /></a>}
-        </div>
       </motion.div>
       <div className="hero-switch studio-mono" role="group" aria-label="Portrait mode">
         {MODES.map(({ label, value }) => (

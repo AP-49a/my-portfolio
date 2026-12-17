@@ -26,15 +26,9 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
     return (
       <main className="flex min-h-[80svh] items-center py-32">
         <div className="section-container">
-          <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-            [404 // NOT FOUND]
-          </span>
           <h1 className="display-heading mt-4 uppercase text-[clamp(2.5rem,7vw,5.5rem)]">
             CASE STUDY NOT FOUND.
           </h1>
-          <p className="mt-4 max-w-md text-fg/65">
-            The requested project case study does not exist or has been moved.
-          </p>
           <div className="mt-8">
             <Button
               variant="primary"
@@ -87,10 +81,6 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
             {project.name}
           </h1>
 
-          <p className="mt-3 font-mono text-xs uppercase tracking-[0.16em] text-fg/60 sm:text-sm">
-            {project.tagline}
-          </p>
-
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-fg/85 sm:text-xl">
             {project.description}
           </p>
@@ -104,7 +94,7 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
                 variant="primary"
                 icon={<ExternalLink className="h-4 w-4" aria-hidden="true" />}
               >
-                Live Website
+                Live site
               </Button>
             )}
             {project.links.download && (
@@ -126,7 +116,7 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
                 variant="secondary"
                 icon={<GitHubIcon className="h-4 w-4" />}
               >
-                GitHub Repository
+                GitHub
               </Button>
             )}
           </div>
@@ -176,20 +166,11 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
         </FadeIn>
 
         {/* Editorial Breakdown */}
-        <div className="mt-20 grid grid-cols-1 gap-12 sm:mt-24 lg:grid-cols-12">
-          <FadeIn className="space-y-10 lg:col-span-8">
+        <div className="mt-14 grid grid-cols-1 gap-8 sm:mt-20 lg:grid-cols-12">
+          <FadeIn className="space-y-8 lg:col-span-8">
             <div>
               <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-                [01 — OVERVIEW]
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-fg/85 sm:text-lg">
-                {project.caseStudy.overview}
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-                [02 — PROBLEM &amp; CONTEXT]
+                Context
               </h2>
               <p className="mt-3 text-base leading-relaxed text-fg/65">
                 {project.caseStudy.problemStatement}
@@ -198,7 +179,7 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
 
             <div>
               <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-                [03 — APPROACH &amp; DECISIONS]
+                Approach
               </h2>
               <ul className="mt-4 list-disc space-y-3 pl-5 marker:text-accent">
                 {project.caseStudy.approach.map((point, idx) => (
@@ -210,11 +191,11 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
             </div>
           </FadeIn>
 
-          <FadeIn delay={0.1} className="space-y-6 lg:col-span-4">
-            {project.technologies.length > 0 && (
+          {project.technologies.length > 0 && (
+            <FadeIn delay={0.1} className="lg:col-span-4">
               <div className="rounded-[6px] bg-fg/[0.025] p-6">
                 <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg/55">
-                  Stack &amp; Primitives
+                  Tech stack
                 </h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
@@ -227,33 +208,8 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
                   ))}
                 </ul>
               </div>
-            )}
-
-            <div className="rounded-[6px] bg-fg/[0.025] p-6">
-              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg/55">
-                Architecture Focus
-              </h2>
-              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-fg/80">
-                {project.caseStudy.architectureHighlights.map((item, idx) => (
-                  <li key={idx} className="flex gap-2">
-                    <span className="text-accent" aria-hidden="true">
-                      —
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-[6px] bg-fg/[0.025] p-6">
-              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg/55">
-                Current Focus
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-fg/65">
-                {project.caseStudy.currentFocus}
-              </p>
-            </div>
-          </FadeIn>
+            </FadeIn>
+          )}
         </div>
 
         {/* Next Project */}

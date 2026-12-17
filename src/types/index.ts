@@ -91,28 +91,6 @@ export interface ExperienceEntry {
   note?: string;
 }
 
-export interface AchievementItem {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-  certificateImage?: string | null;
-  verificationUrl?: string | null;
-}
-
-export interface ExploringItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  iconName:
-    | 'layers'
-    | 'shield'
-    | 'cpu'
-    | 'monitor'
-    | 'sparkles'
-    | 'layout';
-}
-
 export interface MarqueeTile {
   id: string;
   title: string;

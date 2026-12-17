@@ -15,11 +15,11 @@ export function ExperienceSection() {
     <section id="experience" className="studio-section experience-section" aria-labelledby="experience-title">
       <div className="section-container">
         <header>
-          <span className="studio-mono studio-index">05 / EXPERIENCE &amp; COMMUNITIES</span>
+          <span className="studio-mono studio-index">04 / EXPERIENCE</span>
           <h2 id="experience-title" className="studio-display">In good<br />company<span>.</span></h2>
         </header>
         <div className="experience-index">
-          {experiences.map((entry, index) => (
+          {experiences.map((entry) => (
             <article key={entry.id} data-expanded={active?.id === entry.id}
               onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(entry.id); }}
               onPointerLeave={() => setHovered(null)}
@@ -28,7 +28,6 @@ export function ExperienceSection() {
                 setSelected((current) => current === entry.id ? null : entry.id);
                 setHovered(null);
               }} aria-expanded={active?.id === entry.id} aria-controls="experience-details">
-                <small className="studio-mono">0{index + 1} / {entry.period}</small>
                 <span>{entry.organization}</span>
                 <ArrowUpRight size={23} />
               </button>
@@ -38,9 +37,8 @@ export function ExperienceSection() {
             {active && (
               <div key={active.id} className="experience-detail">
                 <div>
-                  <p className="studio-mono">{active.role} / {active.type}</p>
+                  <p className="studio-mono">{active.role}</p>
                   <p>{active.description}</p>
-                  {active.note && <p>{active.note}</p>}
                 </div>
                 {artwork && <a href="#design" aria-label={`See ${artwork.title} in the gallery`}><img src={artwork.image} alt={artwork.alt} width={artwork.width} height={artwork.height} loading="lazy" /></a>}
               </div>

@@ -11,11 +11,13 @@ export const projectLinksConfig = {
     repository: null as string | null,
   },
   mimir: {
+    live: 'https://mimirvault.vercel.app/',
     // Add repository and release URLs when configured
     repository: null as string | null,
     download: null as string | null,
   },
   orca: {
+    live: 'https://orcabrowse.vercel.app/',
     // Add repository and release URLs when configured
     repository: null as string | null,
     download: null as string | null,
@@ -28,10 +30,10 @@ export const projects: Project[] = [
     slug: 'eduvia',
     number: '01',
     name: 'EDUVIA',
-    category: 'EdTech / Full-Stack Development',
+    category: 'EdTech',
     tagline: 'Learn. Share. Grow.',
     description:
-      'A credit-based learning platform that enables users to exchange knowledge, discover courses and participate in a collaborative learning ecosystem.',
+      'A learning platform where members earn credits by teaching and spend them on courses.',
     technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
     emphasis: 'primary',
     images: {
@@ -67,11 +69,10 @@ export const projects: Project[] = [
       overview:
         'Eduvia (SkillSwap) explores how peer-driven knowledge exchange can work without purely monetary barriers by structuring learning around earned and spent credits.',
       problemStatement:
-        'Traditional learning platforms treat learners as passive consumers. Eduvia aims to turn every participant into both a student and a contributor within a unified course and credit flow.',
+        'The goal was to give learners a way to teach and take courses within the same community.',
       approach: [
-        'Designed a clean course-discovery and dashboard interface in React so learners can track active sessions and available credits without visual clutter.',
-        'Structured RESTful endpoints in Node.js and Express.js to manage user accounts, course listings, and credit exchange state.',
-        'Modeled flexible course and learner documents in MongoDB to support evolving platform features.',
+        'Built course search and a dashboard for sessions and credit balances.',
+        'Used an Express API and MongoDB to manage accounts, courses, and credit exchanges.',
       ],
       architectureHighlights: [
         'Component-driven React frontend deployed for fast web access',
@@ -87,10 +88,10 @@ export const projects: Project[] = [
     slug: 'tavernum',
     number: '02',
     name: 'TAVERNUM',
-    category: 'SaaS / Workforce Management',
+    category: 'Workforce management',
     tagline: 'A better way to manage teams.',
     description:
-      'A centralized workforce management platform designed to simplify team operations, employee management and organizational workflows.',
+      'One workspace for team directories, attendance, and shifts.',
     technologies: [],
     status: 'In Development',
     emphasis: 'primary',
@@ -127,10 +128,10 @@ export const projects: Project[] = [
       overview:
         'Tavernum is currently in active development as a centralized platform built to bring clarity to team operations, employee management, and day-to-day organizational workflows.',
       problemStatement:
-        'Growing teams often juggle fragmented spreadsheets, disconnected directories, and ad-hoc operational processes that obscure visibility across responsibilities.',
+        'Growing teams often track employees, attendance, and shifts in separate spreadsheets.',
       approach: [
-        'Prioritizing an uncluttered information architecture where team directories, workflow statuses, and operational views live in one place.',
-        'Iterating carefully on core data models and interface patterns before committing to production rollout.',
+        'Combined a searchable employee directory with an operations dashboard.',
+        'Testing core workflows before rollout.',
       ],
       architectureHighlights: [
         'Modular workspace design focused on team operations and employee management',
@@ -145,10 +146,10 @@ export const projects: Project[] = [
     slug: 'mimir',
     number: '03',
     name: 'MIMIR',
-    category: 'Desktop Application / Cybersecurity',
+    category: 'Desktop security',
     tagline: 'Your passwords. Your control.',
     description:
-      'A privacy-focused desktop password manager featuring encrypted local storage, offline vault management and secure password generation.',
+      'An offline password manager with an encrypted vault and built-in generator.',
     technologies: ['Tauri', 'Rust', 'React', 'AES-256-GCM', 'Argon2id'],
     emphasis: 'secondary',
     images: {
@@ -175,7 +176,7 @@ export const projects: Project[] = [
       },
     },
     links: {
-      live: null,
+      live: projectLinksConfig.mimir.live,
       repository: projectLinksConfig.mimir.repository,
       download: projectLinksConfig.mimir.download,
       caseStudy: '/projects/mimir',
@@ -184,11 +185,10 @@ export const projects: Project[] = [
       overview:
         'MIMIR is built around local-first credential ownership—combining a lightweight Tauri desktop shell, a Rust cryptographic core, and a React interface for managing sensitive entries offline.',
       problemStatement:
-        'Cloud-dependent password managers require trusting remote infrastructure with sensitive vault metadata. MIMIR focuses on keeping vault encryption and storage strictly under the user’s control.',
+        'The vault is designed to keep stored credentials under the user’s control.',
       approach: [
-        'Separated UI presentation in React from cryptographic operations implemented in Rust via Tauri commands.',
-        'Applied Argon2id key derivation alongside AES-256-GCM authenticated encryption for local vault protection.',
-        'Designed a dedicated password generator and structured vault interface for daily offline use.',
+        'Separated the React interface from Rust cryptography using Tauri commands.',
+        'Protected the local vault with Argon2id key derivation and AES-256-GCM encryption.',
       ],
       architectureHighlights: [
         'Tauri + Rust backend handling local vault storage and cryptographic primitives',
@@ -204,10 +204,10 @@ export const projects: Project[] = [
     slug: 'orca',
     number: '04',
     name: 'ORCA',
-    category: 'Desktop Application / Web Browser',
+    category: 'Desktop browser',
     tagline: 'More tabs. Less memory.',
     description:
-      'A Chromium-based desktop browser built around modern browsing experiences and the goal of efficient resource management.',
+      'A Chromium-based browser with workspaces, tab suspension, and memory tracking.',
     technologies: ['Electron', 'React', 'TypeScript', 'Chromium'],
     emphasis: 'secondary',
     images: {
@@ -234,7 +234,7 @@ export const projects: Project[] = [
       },
     },
     links: {
-      live: null,
+      live: projectLinksConfig.orca.live,
       repository: projectLinksConfig.orca.repository,
       download: projectLinksConfig.orca.download,
       caseStudy: '/projects/orca',
@@ -243,10 +243,10 @@ export const projects: Project[] = [
       overview:
         'ORCA explores custom desktop browser ergonomics using Electron, React, TypeScript, and Chromium, pairing a calm chrome with an explicit focus on tab organization and resource awareness.',
       problemStatement:
-        'Modern research and development workflows keep dozens of tabs open at once, creating visual noise and demanding better tab lifecycle and workspace organization.',
+        'Research workflows can leave dozens of tabs open, making them hard to organize and track.',
       approach: [
-        'Built the browser shell and custom UI controls with React and TypeScript on top of Electron and Chromium.',
-        'Focused the interface around streamlined navigation, bookmarking, and structured tab management.',
+        'Built a React and TypeScript interface on Electron and Chromium.',
+        'Added workspaces and suspension controls to organize tabs and manage their memory use.',
       ],
       architectureHighlights: [
         'Electron + Chromium runtime with a typed React UI shell',

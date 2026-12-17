@@ -5,11 +5,9 @@ import { Navbar } from './components/layout/Navbar';
 import { StudioCursor } from './components/ui/StudioCursor';
 import { ToastProvider } from './components/ui/Toast';
 import { AboutSection } from './sections/AboutSection';
-import { AchievementsSection } from './sections/AchievementsSection';
 import { ContactSection } from './sections/ContactSection';
 import { DesignSection } from './sections/DesignSection';
 import { ExperienceSection } from './sections/ExperienceSection';
-import { ExploringSection } from './sections/ExploringSection';
 import { HeroSection } from './sections/HeroSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { usePathname } from './utils/router';
@@ -61,9 +59,7 @@ export function App() {
               <ProjectsSection />
               <DesignSection />
               <AboutSection />
-              <ExploringSection />
               <ExperienceSection />
-              <AchievementsSection />
               <ContactSection />
             </main>
           )}

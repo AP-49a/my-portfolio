@@ -8,7 +8,7 @@ export const experiences: ExperienceEntry[] = [
     period: 'Active',
     type: 'Technical Community',
     description:
-      'Participating in cybersecurity-focused activities, technical learning and developer community initiatives.',
+      'Support cybersecurity learning and community activities.',
   },
   {
     id: 'ignitex',
@@ -17,7 +17,7 @@ export const experiences: ExperienceEntry[] = [
     period: 'Community Role',
     type: 'Design & Branding',
     description:
-      'Contributing to visual communication, event branding and creative design for a techno-management community.',
+      'Design event branding and promotional artwork.',
   },
   {
     id: 'iei-rcciit',
@@ -26,6 +26,6 @@ export const experiences: ExperienceEntry[] = [
     period: 'Student Chapter',
     type: 'Technical Team',
     description:
-      'Contributing to technical initiatives, workshops and student chapter activities at RCCIIT.',
+      'Support technical workshops and chapter initiatives.',
   },
 ];

@@ -10,7 +10,6 @@ const navigation = [
   { id: 'work', label: 'Work' },
   { id: 'design', label: 'Design' },
   { id: 'about', label: 'About' },
-  { id: 'exploring', label: 'Lab' },
   { id: 'contact', label: 'Contact' },
 ];
 const sections = navigation.map((item) => item.id);

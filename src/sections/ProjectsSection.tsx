@@ -78,14 +78,8 @@ function ProjectShowcase({ project }: { project: Project }) {
       <div className="project-info">
         <p className="studio-mono project-label"><span>{project.number}</span> {project.category}</p>
         <h3 className="project-title">{project.name}</h3>
-        <p className="project-tagline">{project.tagline}</p>
         <p className="project-description">{project.description}</p>
         {project.status && <p className="studio-mono project-status">{project.status}</p>}
-        {project.technologies.length > 0 && (
-          <ul className="studio-mono project-tech" aria-label={`${project.name} technologies`}>
-            {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
-          </ul>
-        )}
         <div className="project-actions studio-mono">
           <a href={project.links.caseStudy} data-cursor="VIEW PROJECT" onClick={(event) => {
             if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -109,7 +103,6 @@ export function ProjectsSection() {
         <header className="work-header">
           <span className="studio-mono studio-index">01 / SOFTWARE</span>
           <h2 id="work-title" className="studio-display">Selected work<span>.</span></h2>
-          <p>Products I’ve built across education, workforce tools, security and the web.</p>
         </header>
         <div className="flagship-list">
           {projects.slice(0, 2).map((project) => <FadeIn key={project.id} duration={0.7}><ProjectShowcase project={project} /></FadeIn>)}
