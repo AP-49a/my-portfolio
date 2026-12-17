@@ -33,7 +33,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         aria-live="polite"
         aria-atomic="true"
-        className="pointer-events-none fixed bottom-6 right-6 z-[110] flex max-w-sm"
+        className="pointer-events-none fixed bottom-4 left-4 right-4 z-[110] flex justify-center sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-sm sm:justify-end"
       >
         <AnimatePresence>
           {toast && (

@@ -201,7 +201,7 @@ export function Navbar({ currentPath }: NavbarProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#303030] bg-[#171717]/80 text-[#F5F5F5] transition-colors hover:border-[#D4FA52] md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#303030] bg-[#171717]/80 text-[#F5F5F5] transition-colors hover:border-[#D4FA52] md:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -225,9 +225,9 @@ export function Navbar({ currentPath }: NavbarProps) {
             animate={{ opacity: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#0C0C0C] px-6 pb-10 pt-24 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#0C0C0C] px-6 pb-8 pt-24 md:hidden"
           >
-            <nav aria-label="Mobile section links" className="flex flex-col gap-3">
+            <nav aria-label="Mobile section links" className="flex flex-col gap-2">
               {NAV_ITEMS.map((item, idx) => (
                 <a
                   key={item.id}
@@ -236,7 +236,7 @@ export function Navbar({ currentPath }: NavbarProps) {
                     e.preventDefault();
                     handleSectionLink(item.id);
                   }}
-                  className="flex items-baseline justify-between border-b border-[#303030]/70 py-4 font-display text-3xl font-extrabold uppercase tracking-tight text-[#F5F5F5] transition-colors hover:text-[#D4FA52]"
+                  className="flex min-h-[56px] items-baseline justify-between border-b border-[#303030]/70 py-3.5 font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#F5F5F5] transition-colors active:text-[#D4FA52] hover:text-[#D4FA52]"
                 >
                   <span>{item.label}</span>
                   <span className="font-mono text-xs text-[#A0A0A0]">

@@ -170,8 +170,29 @@ export function ProjectCard({
           {/* Right Three-Image Composition */}
           <div className="lg:col-span-7">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:gap-4 h-full">
+              {/* Primary screenshot first on mobile so users see the main UI immediately */}
+              <figure className="group relative order-1 flex flex-col overflow-hidden rounded-xl border border-[#303030] bg-[#0C0C0C] sm:order-2 sm:col-span-7">
+                <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#0F0F0F]">
+                  <img
+                    src={project.images.primary.src}
+                    alt={project.images.primary.alt}
+                    width={project.images.primary.width}
+                    height={project.images.primary.height}
+                    loading="lazy"
+                    className={cn(
+                      'h-auto w-full object-contain transition-transform duration-500 ease-editorial group-hover:scale-[1.02]',
+                      isPrimary ? 'max-h-[420px]' : 'max-h-[360px]'
+                    )}
+                  />
+                </div>
+                <figcaption className="flex items-center justify-between border-t border-[#303030]/60 bg-[#171717]/90 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A0A0A0]">
+                  <span>{project.images.primary.label}</span>
+                  <ArrowUpRight className="h-3 w-3 text-[#D4FA52]" aria-hidden="true" />
+                </figcaption>
+              </figure>
+
               {/* Left Column of Grid: Two smaller stacked screenshots */}
-              <div className="grid grid-cols-2 gap-3 sm:col-span-5 sm:grid-cols-1 sm:gap-4">
+              <div className="order-2 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:order-1 sm:col-span-5 sm:grid-cols-1 sm:gap-4">
                 {[project.images.secondaryTop, project.images.secondaryBottom].map(
                   (img) => (
                     <figure
@@ -195,27 +216,6 @@ export function ProjectCard({
                   )
                 )}
               </div>
-
-              {/* Right Column of Grid: One large primary product screenshot */}
-              <figure className="group relative flex flex-col overflow-hidden rounded-xl border border-[#303030] bg-[#0C0C0C] sm:col-span-7">
-                <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#0F0F0F]">
-                  <img
-                    src={project.images.primary.src}
-                    alt={project.images.primary.alt}
-                    width={project.images.primary.width}
-                    height={project.images.primary.height}
-                    loading="lazy"
-                    className={cn(
-                      'h-auto w-full object-contain transition-transform duration-500 ease-editorial group-hover:scale-[1.02]',
-                      isPrimary ? 'max-h-[420px]' : 'max-h-[360px]'
-                    )}
-                  />
-                </div>
-                <figcaption className="flex items-center justify-between border-t border-[#303030]/60 bg-[#171717]/90 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A0A0A0]">
-                  <span>{project.images.primary.label}</span>
-                  <ArrowUpRight className="h-3 w-3 text-[#D4FA52]" aria-hidden="true" />
-                </figcaption>
-              </figure>
             </div>
           </div>
         </div>

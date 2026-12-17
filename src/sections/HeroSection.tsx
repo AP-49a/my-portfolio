@@ -39,18 +39,18 @@ export function HeroSection() {
     <section
       id="hero"
       aria-label="Introduction"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#0C0C0C] pb-6 pt-20 sm:pb-8 sm:pt-24"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#0C0C0C] pb-6 pt-[4.75rem] sm:pb-8 sm:pt-24"
     >
       {/* Top Technical Metadata Strip */}
-      <div className="section-container relative z-20 flex flex-wrap items-center justify-between gap-3">
+      <div className="section-container relative z-20 flex flex-wrap items-start justify-between gap-2.5 sm:items-center sm:gap-3">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.28, ease: HERO_EASE }}
-          className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A0A0A0]"
+          className="flex flex-col gap-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#A0A0A0] sm:flex-row sm:items-center sm:text-[11px] sm:tracking-[0.18em]"
         >
           <span>{personalInfo.locationLabel}</span>
-          <span className="mx-2.5 text-[#303030]" aria-hidden="true">
+          <span className="hidden sm:inline mx-2.5 text-[#303030]" aria-hidden="true">
             /
           </span>
           <span className="text-[#F5F5F5]/80">{personalInfo.educationLabel}</span>
@@ -89,7 +89,7 @@ export function HeroSection() {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: HERO_EASE }}
-          className="relative z-20 -mt-[4vw] sm:-mt-[5.5vw] lg:-mt-[6.5vw]"
+          className="relative z-20 -mt-3 sm:-mt-[5.5vw] lg:-mt-[6.5vw]"
         >
           <Magnet
             padding={150}
@@ -106,7 +106,7 @@ export function HeroSection() {
                 fetchPriority="high"
                 decoding="async"
                 onError={() => setPortraitFailed(true)}
-                className="h-auto w-[clamp(185px,19.5vw,275px)] select-none object-contain [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
+                className="h-auto w-[clamp(165px,44vw,275px)] sm:w-[clamp(185px,19.5vw,275px)] select-none object-contain [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
               />
             ) : (
               <div
@@ -164,7 +164,7 @@ export function HeroSection() {
       </div>
 
       {/* Bottom Asymmetric Editorial Row */}
-      <div className="section-container relative z-20 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <div className="section-container relative z-20 flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-8">
         {/* Bottom Left: Identity Triad & Subline */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -172,7 +172,7 @@ export function HeroSection() {
           transition={{ duration: 0.5, delay: 0.38, ease: HERO_EASE }}
           className="max-w-md"
         >
-          <p className="font-display text-xl sm:text-2xl font-extrabold uppercase leading-[1.08] tracking-[-0.02em] text-[#F5F5F5]">
+          <p className="font-display text-lg sm:text-2xl font-extrabold uppercase leading-[1.08] tracking-[-0.02em] text-[#F5F5F5]">
             {personalInfo.roles.map((role, idx) => (
               <span key={role} className="block">
                 <span className={idx === 2 ? 'text-[#D4FA52]' : undefined}>
@@ -181,7 +181,7 @@ export function HeroSection() {
               </span>
             ))}
           </p>
-          <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#A0A0A0]">
+          <p className="mt-2.5 sm:mt-3 text-sm sm:text-[15px] leading-relaxed text-[#A0A0A0]">
             {personalInfo.heroSubline}
           </p>
         </motion.div>
@@ -228,7 +228,7 @@ export function HeroSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Ankan Paul on GitHub"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#303030] bg-[#171717]/80 text-[#F5F5F5] transition-colors duration-200 hover:border-[#D4FA52] hover:text-[#D4FA52]"
+              className="inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#303030] bg-[#171717]/80 text-[#F5F5F5] transition-colors duration-200 hover:border-[#D4FA52] hover:text-[#D4FA52]"
             >
               <GitHubIcon className="h-4 w-4" />
             </a>
@@ -239,7 +239,7 @@ export function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Ankan Paul on LinkedIn"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#303030] bg-[#171717]/80 text-[#F5F5F5] transition-colors duration-200 hover:border-[#D4FA52] hover:text-[#D4FA52]"
+                className="inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#303030] bg-[#171717]/80 text-[#F5F5F5] transition-colors duration-200 hover:border-[#D4FA52] hover:text-[#D4FA52]"
               >
                 <LinkedInIcon className="h-4 w-4" />
               </a>
@@ -249,7 +249,7 @@ export function HeroSection() {
                 onClick={handleUnconfiguredLinkedIn}
                 aria-label="LinkedIn profile (configure URL in personal.ts)"
                 title="LinkedIn URL pending configuration"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#303030]/70 bg-[#171717]/50 text-[#777C83] transition-colors duration-200 hover:border-[#303030] hover:text-[#A0A0A0]"
+                className="inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#303030]/70 bg-[#171717]/50 text-[#777C83] transition-colors duration-200 hover:border-[#303030] hover:text-[#A0A0A0]"
               >
                 <LinkedInIcon className="h-4 w-4" />
               </button>

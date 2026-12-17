@@ -14,10 +14,10 @@ export function AchievementsSection() {
     <section
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="relative border-t border-[#303030]/70 bg-[#0C0C0C] py-24 sm:py-32"
+      className="relative border-t border-[#303030]/70 bg-[#0C0C0C] py-16 sm:py-28 lg:py-32"
     >
       <div className="section-container">
-        <FadeIn className="mb-14 md:mb-20">
+        <FadeIn className="mb-10 sm:mb-14 md:mb-20">
           <div id="achievements-heading">
             <SectionHeading
               title="THE JOURNEY."

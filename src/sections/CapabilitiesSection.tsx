@@ -7,10 +7,10 @@ export function CapabilitiesSection() {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="relative rounded-t-[24px] bg-[#F1F1ED] py-24 text-[#111111] sm:rounded-t-[36px] sm:py-32"
+      className="relative rounded-t-[24px] bg-[#F1F1ED] py-16 text-[#111111] sm:rounded-t-[36px] sm:py-28 lg:py-32"
     >
       <div className="section-container">
-        <FadeIn className="mb-14 md:mb-20">
+        <FadeIn className="mb-10 sm:mb-14 md:mb-20">
           <div id="capabilities-heading">
             <SectionHeading
               title="WHAT I DO."

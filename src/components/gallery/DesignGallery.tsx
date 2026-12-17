@@ -40,11 +40,11 @@ export function DesignGallery() {
 
   return (
     <div>
-      {/* Category Filter Tabs */}
+      {/* Category Filter Tabs (scrollable horizontal rail on narrow mobile) */}
       <div
         role="tablist"
         aria-label="Design work categories"
-        className="mb-10 flex flex-wrap gap-2"
+        className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mb-10 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {activeCategories.map((category) => {
           const isActive = selectedCategory === category;
@@ -59,7 +59,7 @@ export function DesignGallery() {
                 setLightboxIndex(null);
               }}
               className={cn(
-                'rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-[0.1em] transition-colors duration-200',
+                'min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-[0.1em] transition-colors duration-200',
                 isActive
                   ? 'border-[#D4FA52] bg-[#D4FA52] text-[#111111] font-semibold'
                   : 'border-[#303030] bg-transparent text-[#A0A0A0] hover:border-[#F5F5F5]/40 hover:text-[#F5F5F5]'
@@ -104,7 +104,7 @@ export function DesignGallery() {
               )}
               <span
                 aria-hidden="true"
-                className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#303030] bg-[#0C0C0C]/80 text-[#F5F5F5] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#303030] bg-[#0C0C0C]/80 text-[#F5F5F5] opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100"
               >
                 <Expand className="h-3.5 w-3.5" />
               </span>

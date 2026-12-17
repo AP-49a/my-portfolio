@@ -24,7 +24,7 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative flex min-h-[85svh] items-center overflow-hidden bg-[#0C0C0C] py-24 sm:py-32"
+      className="relative flex min-h-[70svh] sm:min-h-[85svh] items-center overflow-hidden bg-[#0C0C0C] py-16 sm:py-28 lg:py-32"
     >
       {/* Restrained Monochromatic Peripheral Decorative Motifs (never overlapping readable text) */}
       <div
@@ -101,12 +101,12 @@ export function AboutSection() {
             </div>
           </FadeIn>
 
-          <div className="mt-12 space-y-7 text-left sm:text-center">
+          <div className="mt-8 sm:mt-12 space-y-5 sm:space-y-7 text-left sm:text-center">
             {personalInfo.about.paragraphs.map((paragraph, index) => (
               <AnimatedText
                 key={index}
                 text={paragraph}
-                className="text-xl sm:text-2xl md:text-[1.65rem] font-medium leading-[1.45] tracking-[-0.015em] text-[#F5F5F5]"
+                className="text-lg sm:text-2xl md:text-[1.65rem] font-medium leading-[1.48] tracking-[-0.015em] text-[#F5F5F5]"
               />
             ))}
           </div>

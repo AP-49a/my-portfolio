@@ -36,7 +36,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative border-t border-[#303030] bg-[#0C0C0C] py-28 sm:py-36"
+      className="relative border-t border-[#303030] bg-[#0C0C0C] py-20 sm:py-32 lg:py-36"
     >
       <div className="section-container">
         <FadeIn>
@@ -65,7 +65,7 @@ export function ContactSection() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="group inline-flex max-w-full flex-wrap items-center gap-4 rounded-2xl border border-[#303030] bg-[#141414] px-6 py-5 text-left transition-all duration-200 hover:border-[#D4FA52] sm:px-8 sm:py-6"
+              className="group flex w-full sm:inline-flex sm:w-auto max-w-full items-center gap-3.5 sm:gap-4 rounded-2xl border border-[#303030] bg-[#141414] px-4 py-4 text-left transition-all duration-200 hover:border-[#D4FA52] sm:px-8 sm:py-6"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#D4FA52] text-[#111111]">
                 {copied ? (
@@ -75,22 +75,22 @@ export function ContactSection() {
                 )}
               </span>
 
-              <span className="min-w-0">
+              <span className="min-w-0 flex-1">
                 <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#A0A0A0]">
                   {personalInfo.links.email
                     ? copied
                       ? 'Copied to clipboard'
-                      : 'Click to copy email address'
+                      : 'Tap to copy email address'
                     : 'Direct Email'}
                 </span>
-                <span className="mt-1 block break-all font-display text-xl font-bold tracking-tight text-[#F5F5F5] group-hover:text-[#D4FA52] sm:text-3xl">
+                <span className="mt-1 block break-all font-display text-lg font-bold tracking-tight text-[#F5F5F5] group-hover:text-[#D4FA52] sm:text-3xl">
                   {personalInfo.links.email ?? 'Configure email in personal.ts'}
                 </span>
               </span>
 
               {personalInfo.links.email && (
                 <Copy
-                  className="ml-2 h-4 w-4 shrink-0 text-[#777C83] transition-colors group-hover:text-[#D4FA52]"
+                  className="ml-1 sm:ml-2 h-4 w-4 shrink-0 text-[#777C83] transition-colors group-hover:text-[#D4FA52]"
                   aria-hidden="true"
                 />
               )}
@@ -102,7 +102,7 @@ export function ContactSection() {
             {personalInfo.links.email && (
               <a
                 href={`mailto:${personalInfo.links.email}`}
-                className="group inline-flex items-center gap-2 rounded-full border border-[#303030] px-5 py-2.5 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
+                className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#303030] px-5 py-2.5 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Open Mail Client</span>
@@ -114,7 +114,7 @@ export function ContactSection() {
               href={personalInfo.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-[#303030] px-5 py-2.5 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
+              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#303030] px-5 py-2.5 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
             >
               <GitHubIcon className="h-4 w-4" />
               <span>GitHub</span>
@@ -129,7 +129,7 @@ export function ContactSection() {
                 href={personalInfo.links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#303030] px-5 py-2.5 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
+                className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#303030] px-5 py-2.5 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
               >
                 <LinkedInIcon className="h-4 w-4" />
                 <span>LinkedIn</span>
@@ -159,7 +159,7 @@ export function ContactSection() {
                 href={personalInfo.links.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#303030] px-5 py-2.5 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
+                className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#303030] px-5 py-2.5 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
               >
                 <span>Résumé</span>
                 <ArrowUpRight

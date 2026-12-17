@@ -7,7 +7,7 @@ import type { MarqueeTile } from '../types';
 
 function MarqueeCard({ tile }: { tile: MarqueeTile }) {
   return (
-    <figure className="group relative w-[270px] shrink-0 overflow-hidden rounded-[16px] border border-[#303030] bg-[#141414] sm:w-[340px] lg:w-[420px]">
+    <figure className="group relative w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-[16px] border border-[#303030] bg-[#141414] sm:w-[340px] sm:max-w-none lg:w-[420px]">
       <div className="flex aspect-[420/270] w-full items-center justify-center overflow-hidden bg-[#111111]">
         <img
           src={tile.src}
@@ -55,23 +55,26 @@ export function MarqueeSection() {
       aria-label="Visual portfolio showcase strip"
       className="relative overflow-hidden border-y border-[#303030]/70 bg-[#0C0C0C] py-12 sm:py-16 lg:py-20"
     >
-      <div className="section-container mb-8 flex items-center justify-between gap-4">
-        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A0A0A0]">
+      <div className="section-container mb-6 sm:mb-8 flex items-center justify-between gap-4">
+        <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#A0A0A0]">
           VISUAL INDEX — INTERFACES &amp; DESIGN STUDIES
+        </span>
+        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[#777C83] sm:hidden">
+          SWIPE →
         </span>
         <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.16em] text-[#777C83]">
           SCROLL TO EXPLORE
         </span>
       </div>
 
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-4 sm:gap-5">
         {/* Row 1 -> moves right on scroll */}
         <motion.div
           style={animateOnScroll ? { x: rowOneX } : undefined}
           className={
             animateOnScroll
               ? 'flex gap-4 sm:gap-5 will-change-transform'
-              : 'flex gap-4 overflow-x-auto px-5 pb-2'
+              : 'flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
           }
         >
           {(animateOnScroll ? duplicatedRowOne : marqueeRowOne).map((tile, idx) => (
@@ -85,7 +88,7 @@ export function MarqueeSection() {
           className={
             animateOnScroll
               ? 'flex gap-4 sm:gap-5 will-change-transform'
-              : 'flex gap-4 overflow-x-auto px-5 pb-2'
+              : 'flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
           }
         >
           {(animateOnScroll ? duplicatedRowTwo : marqueeRowTwo).map((tile, idx) => (

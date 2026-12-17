@@ -139,7 +139,7 @@ export function Lightbox({
                 type="button"
                 onClick={onClose}
                 aria-label="Close lightbox"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#303030] bg-[#171717] text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#303030] bg-[#171717] text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -152,7 +152,7 @@ export function Lightbox({
                 alt={currentSlide.alt}
                 width={currentSlide.width}
                 height={currentSlide.height}
-                className="max-h-[60vh] w-auto object-contain"
+                className="max-h-[52vh] sm:max-h-[60vh] w-auto object-contain"
               />
 
               {(items.length > 1 || slides.length > 1) && (
@@ -161,7 +161,7 @@ export function Lightbox({
                     type="button"
                     onClick={handleStepPrev}
                     aria-label="Previous design work"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#303030] bg-[#0C0C0C]/85 text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
+                    className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#303030] bg-[#0C0C0C]/85 text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
                   >
                     <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -169,7 +169,7 @@ export function Lightbox({
                     type="button"
                     onClick={handleStepNext}
                     aria-label="Next design work"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#303030] bg-[#0C0C0C]/85 text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
+                    className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#303030] bg-[#0C0C0C]/85 text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
                   >
                     <ChevronRight className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -179,7 +179,7 @@ export function Lightbox({
 
             {/* Series Thumbnails (when item has multiple pieces) */}
             {slides.length > 1 && (
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex items-center gap-2.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {slides.map((slide, idx) => {
                   const isActive = idx === slideIndex;
                   return (
@@ -190,7 +190,7 @@ export function Lightbox({
                         setSlideState({ itemId: activeItem.id, index: idx })
                       }
                       className={cn(
-                        'flex items-center gap-2.5 rounded-xl border p-1.5 pr-3 text-left transition-colors',
+                        'flex shrink-0 items-center gap-2.5 rounded-xl border p-1.5 pr-3 text-left transition-colors',
                         isActive
                           ? 'border-[#D4FA52] bg-[#171717] text-[#F5F5F5]'
                           : 'border-[#303030] bg-[#121212] text-[#A0A0A0] hover:border-[#F5F5F5]/40 hover:text-[#F5F5F5]'

@@ -64,7 +64,7 @@ export function Footer() {
             <button
               type="button"
               onClick={handleBackToTop}
-              className="group inline-flex items-center gap-2 rounded-full border border-[#303030] px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
+              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#303030] px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-[#F5F5F5] transition-colors hover:border-[#D4FA52] hover:text-[#D4FA52]"
             >
               <span>Back to Top</span>
               <ArrowUp

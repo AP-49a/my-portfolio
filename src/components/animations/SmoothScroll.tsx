@@ -1,6 +1,7 @@
 import Lenis from 'lenis';
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
+import { useIsTouchDevice } from '../../hooks/useMediaQuery';
 import { usePrefersReducedMotion } from '../../hooks/useReducedMotion';
 
 interface SmoothScrollProps {
@@ -15,9 +16,10 @@ declare global {
 
 export function SmoothScroll({ children }: SmoothScrollProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const isTouch = useIsTouchDevice();
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || isTouch) return;
 
     const lenis = new Lenis({
       duration: 1.1,
@@ -43,7 +45,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
         delete window.__lenis;
       }
     };
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, isTouch]);
 
   return <>{children}</>;
 }

@@ -10,10 +10,10 @@ export function ProjectsSection() {
     <section
       id="work"
       aria-labelledby="selected-work-heading"
-      className="relative bg-[#0C0C0C] py-24 sm:py-32"
+      className="relative bg-[#0C0C0C] py-16 sm:py-28 lg:py-32"
     >
       <div className="section-container">
-        <FadeIn className="mb-14 md:mb-20">
+        <FadeIn className="mb-10 sm:mb-14 md:mb-20">
           <div id="selected-work-heading">
             <SectionHeading
               title="SELECTED WORK."
