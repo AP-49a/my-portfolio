@@ -1,0 +1,155 @@
+import type { DesignCategory, DesignWork } from '../types';
+
+export const designCategories: DesignCategory[] = [
+  'All',
+  'Graphic Design',
+  'Poster Design',
+  'Branding',
+  'UI/UX',
+  'Event Creatives',
+  'Typography',
+];
+
+export const designWorks: DesignWork[] = [
+  {
+    id: 'ignitex-creative',
+    title: 'IgniteX Visual Series',
+    category: 'Event Creatives',
+    context: 'IgniteX · Techno-Management Community (RCCIIT)',
+    description:
+      'Event visual direction, promotional poster, community banner, and appreciation certificate created for IgniteX and Genesis EP 1: LocalHost.dev.',
+    image: '/images/designs/ignitex-creative.webp',
+    alt: 'IgniteX presents LocalHost.dev event poster graphic design',
+    aspectRatio: 'portrait',
+    width: 819,
+    height: 1024,
+    isPlaceholder: false,
+    gallery: [
+      {
+        src: '/images/designs/ignitex-creative.webp',
+        alt: 'IgniteX presents LocalHost.dev event poster graphic design',
+        label: 'LocalHost.dev Event Poster',
+        width: 819,
+        height: 1024,
+      },
+      {
+        src: '/images/designs/ignitex-banner.webp',
+        alt: 'IgniteX Think Build Ignite community banner',
+        label: 'Community Identity Banner',
+        width: 1024,
+        height: 256,
+      },
+      {
+        src: '/images/designs/ignitex-certificate.webp',
+        alt: 'IgniteX Genesis EP 1 LocalHost.dev Certificate of Appreciation design',
+        label: 'Certificate of Appreciation',
+        width: 1024,
+        height: 723,
+      },
+    ],
+  },
+  {
+    id: 'iei-poster',
+    title: 'IE(I) Student Chapter Poster',
+    category: 'Poster Design',
+    context: 'IE(I) Student Chapter — Dept. of IT, RCCIIT',
+    description:
+      'Promotional posters, timeline graphics, and spotlight creatives designed for Iceberg Cosmos (Iceberg Hacks) under the IE(I) Student Chapter at RCCIIT.',
+    image: '/images/designs/iei-poster.webp',
+    alt: 'IE(I) Student Chapter RCCIIT Iceberg Cosmos Freshers Edition Phase II poster',
+    aspectRatio: 'portrait',
+    width: 819,
+    height: 1024,
+    isPlaceholder: false,
+    gallery: [
+      {
+        src: '/images/designs/iei-poster.webp',
+        alt: 'IE(I) Student Chapter RCCIIT Iceberg Cosmos Freshers Edition Phase II poster',
+        label: 'Phase II Event Poster',
+        width: 819,
+        height: 1024,
+      },
+      {
+        src: '/images/designs/iei-timeline.webp',
+        alt: 'IE(I) Student Chapter RCCIIT Iceberg Cosmos Editions Timeline poster',
+        label: 'Editions Timeline',
+        width: 1024,
+        height: 682,
+      },
+      {
+        src: '/images/designs/iei-spotlight.webp',
+        alt: 'IE(I) Student Chapter RCCIIT Iceberg Cosmos spotlight creative',
+        label: 'Spotlight Creative',
+        width: 819,
+        height: 1024,
+      },
+    ],
+  },
+  {
+    id: 'personal-portfolio-posters',
+    title: 'Personal Portfolio Posters',
+    category: 'Graphic Design',
+    context: 'Personal Exploration · Tribute & Editorial Posters',
+    description:
+      'Self-initiated poster series exploring cinematic framing, expressive typography, and editorial storytelling across Spider-Man, Arijit Singh, and MS Dhoni.',
+    image: '/images/designs/personal-portfolio-posters.webp',
+    alt: 'Spider-Man editorial tribute poster design',
+    aspectRatio: 'portrait',
+    width: 819,
+    height: 1024,
+    isPlaceholder: false,
+    gallery: [
+      {
+        src: '/images/designs/personal-portfolio-posters.webp',
+        alt: 'Spider-Man editorial tribute poster design',
+        label: 'Spider-Man Poster',
+        width: 819,
+        height: 1024,
+      },
+      {
+        src: '/images/designs/personal-poster-legacy.webp',
+        alt: 'Arijit Singh Legacy concert typography poster design',
+        label: 'Legacy — Arijit Singh',
+        width: 724,
+        height: 1024,
+      },
+      {
+        src: '/images/designs/personal-poster-dhoni.webp',
+        alt: 'Mahendra Singh Dhoni 07 editorial sports poster design',
+        label: 'MS Dhoni — 07',
+        width: 819,
+        height: 1024,
+      },
+    ],
+  },
+  {
+    id: 'alphabeta-academy-posters',
+    title: 'AlphaBeta Academy Posters',
+    category: 'Poster Design',
+    context: 'AlphaBeta Academy · Promotional & Event Creatives',
+    description:
+      'Course launch poster and invigilator identity graphic designed for AlphaBeta Academy.',
+    image: '/images/designs/alphabeta-academy-posters.webp',
+    alt: 'AlphaBeta Academy Class X batch promotional poster',
+    aspectRatio: 'landscape',
+    width: 1024,
+    height: 576,
+    isPlaceholder: false,
+    gallery: [
+      {
+        src: '/images/designs/alphabeta-academy-posters.webp',
+        alt: 'AlphaBeta Academy Class X batch promotional poster',
+        label: 'Class X Batch Poster',
+        width: 1024,
+        height: 576,
+      },
+      {
+        src: '/images/designs/alphabeta-invigilator.webp',
+        alt: 'AlphaBeta Academy Invigilator pass and credential poster',
+        label: 'Invigilator Creative',
+        width: 800,
+        height: 1011,
+      },
+    ],
+  },
+];
