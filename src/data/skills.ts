@@ -1,4 +1,4 @@
-import type { Capability, ExploringItem } from '../types';
+import type { Capability } from '../types';
 
 export const capabilities: Capability[] = [
   {
@@ -42,44 +42,5 @@ export const capabilities: Capability[] = [
     description:
       'Experimenting with embedded systems, interactive experiences and the intersection of hardware and software.',
     technologies: ['ESP32', 'C', 'Python'],
-  },
-];
-
-export const exploringItems: ExploringItem[] = [
-  {
-    id: 'fullstack',
-    title: 'Full-stack product development',
-    subtitle: 'End-to-end web architecture & usable product workflows',
-    iconName: 'layers',
-  },
-  {
-    id: 'cybersecurity',
-    title: 'Cybersecurity',
-    subtitle: 'Network analysis, vulnerability assessment & secure systems',
-    iconName: 'shield',
-  },
-  {
-    id: 'embedded',
-    title: 'Embedded systems and ESP32',
-    subtitle: 'Hardware-software prototyping in C and Python',
-    iconName: 'cpu',
-  },
-  {
-    id: 'desktop',
-    title: 'Desktop application development',
-    subtitle: 'Local-first tools built with Tauri, Rust, and Electron',
-    iconName: 'monitor',
-  },
-  {
-    id: 'creative-tech',
-    title: 'Creative technology',
-    subtitle: 'Interactive systems blending engineering with visual craft',
-    iconName: 'sparkles',
-  },
-  {
-    id: 'ui-ux',
-    title: 'UI/UX design',
-    subtitle: 'Swiss editorial typography, systems, and interface clarity',
-    iconName: 'layout',
   },
 ];

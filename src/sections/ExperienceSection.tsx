@@ -1,62 +1,51 @@
-import { FadeIn } from '../components/animations/FadeIn';
-import { SectionHeading } from '../components/ui/SectionHeading';
+import { ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { designWorks } from '../data/designs';
 import { experiences } from '../data/experience';
 
+const designLinks = { ignitex: 'ignitex-creative', 'iei-rcciit': 'iei-poster' } as const;
+
 export function ExperienceSection() {
+  const [selected, setSelected] = useState<string | null>(experiences[0]?.id ?? null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const active = experiences.find((entry) => entry.id === (hovered ?? selected));
+  const artwork = active && designWorks.find((work) => work.id === designLinks[active.id as keyof typeof designLinks]);
+
   return (
-    <section
-      id="experience"
-      aria-labelledby="experience-heading"
-      className="relative py-16 sm:py-28 lg:py-32"
-    >
+    <section id="experience" className="studio-section experience-section" aria-labelledby="experience-title">
       <div className="section-container">
-        <FadeIn className="mb-10 sm:mb-14 md:mb-20">
-          <div id="experience-heading">
-            <SectionHeading
-              title="BEYOND THE CLASSROOM."
-              label="[05 — EXPERIENCE & LEADERSHIP]"
-            />
-          </div>
-        </FadeIn>
-
-        <div className="space-y-10 sm:space-y-14">
+        <header>
+          <span className="studio-mono studio-index">05 / EXPERIENCE &amp; COMMUNITIES</span>
+          <h2 id="experience-title" className="studio-display">In good<br />company<span>.</span></h2>
+        </header>
+        <div className="experience-index">
           {experiences.map((entry, index) => (
-            <FadeIn key={entry.id} delay={index * 0.06}>
-              <article className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-start md:gap-8">
-                {/* Period & Type */}
-                <div className="flex flex-col gap-1 md:col-span-3">
-                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-                    {entry.period}
-                  </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg/45">
-                    {entry.type}
-                  </span>
-                </div>
-
-                {/* Organization & Role */}
-                <div className="md:col-span-4">
-                  <h3 className="font-display text-xl font-bold tracking-tight text-fg sm:text-2xl">
-                    {entry.organization}
-                  </h3>
-                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-fg/60">
-                    {entry.role}
-                  </p>
-                </div>
-
-                {/* Description */}
-                <div className="md:col-span-5">
-                  <p className="text-sm sm:text-base leading-relaxed text-fg/65">
-                    {entry.description}
-                  </p>
-                  {entry.note && (
-                    <p className="mt-2.5 font-mono text-[11px] text-fg/45">
-                      Note: {entry.note}
-                    </p>
-                  )}
-                </div>
-              </article>
-            </FadeIn>
+            <article key={entry.id} data-expanded={active?.id === entry.id}
+              onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(entry.id); }}
+              onPointerLeave={() => setHovered(null)}
+            >
+              <button type="button" onClick={() => {
+                setSelected((current) => current === entry.id ? null : entry.id);
+                setHovered(null);
+              }} aria-expanded={active?.id === entry.id} aria-controls="experience-details">
+                <small className="studio-mono">0{index + 1} / {entry.period}</small>
+                <span>{entry.organization}</span>
+                <ArrowUpRight size={23} />
+              </button>
+            </article>
           ))}
+          <div id="experience-details" className="experience-details" aria-live="polite">
+            {active && (
+              <div key={active.id} className="experience-detail">
+                <div>
+                  <p className="studio-mono">{active.role} / {active.type}</p>
+                  <p>{active.description}</p>
+                  {active.note && <p>{active.note}</p>}
+                </div>
+                {artwork && <a href="#design" aria-label={`See ${artwork.title} in the gallery`}><img src={artwork.image} alt={artwork.alt} width={artwork.width} height={artwork.height} loading="lazy" /></a>}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

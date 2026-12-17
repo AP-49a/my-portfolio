@@ -8,12 +8,12 @@ export function getCurrentPath(): string {
 export function navigateTo(path: string): void {
   if (typeof window === 'undefined') return;
   if (window.location.pathname === path) {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
     return;
   }
   window.history.pushState({}, '', path);
   window.dispatchEvent(new PopStateEvent('popstate'));
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 export function usePathname(): string {

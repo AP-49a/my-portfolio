@@ -1,268 +1,149 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Magnet } from '../animations/Magnet';
 import { personalInfo } from '../../data/personal';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { usePrefersReducedMotion } from '../../hooks/useReducedMotion';
-import { cn } from '../../utils/cn';
-import { navigateTo } from '../../utils/router';
-import { useToast } from '../ui/toastContext';
 
-const NAV_ITEMS = [
-  { id: 'about', label: 'About' },
+const navigation = [
   { id: 'work', label: 'Work' },
   { id: 'design', label: 'Design' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'about', label: 'About' },
+  { id: 'exploring', label: 'Lab' },
   { id: 'contact', label: 'Contact' },
-] as const;
+];
+const sections = navigation.map((item) => item.id);
 
-const TRACKED_SECTIONS = NAV_ITEMS.map(({ id }) => id);
-
-interface NavbarProps {
-  currentPath: string;
-}
-
-export function Navbar({ currentPath }: NavbarProps) {
+export function Navbar({ currentPath }: { currentPath: string }) {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const { showToast } = useToast();
-
-  const isHome = currentPath === '/' || currentPath === '';
-  const activeSection = useActiveSection(TRACKED_SECTIONS, isHome);
+  const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState(false);
+  const reduced = usePrefersReducedMotion();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const isHome = currentPath === '/';
+  const active = useActiveSection(sections, isHome);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 36);
+    let previous = window.scrollY;
+    const scroll = () => {
+      const current = Math.max(window.scrollY, 0);
+      setScrolled(current > 24);
+      if (current <= 82) setHidden(false);
+      else if (Math.abs(current - previous) > 3) setHidden(current > previous);
+      if (current <= 82 || Math.abs(current - previous) > 3) previous = current;
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const resize = window.matchMedia('(min-width: 768px)');
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    scroll();
+    window.addEventListener('scroll', scroll, { passive: true });
+    resize.addEventListener('change', closeOnDesktop);
+    return () => {
+      window.removeEventListener('scroll', scroll);
+      resize.removeEventListener('change', closeOnDesktop);
+    };
   }, []);
 
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    menuRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
+    const keydown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setMobileOpen(false);
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+      if (event.key !== 'Tab') return;
+      const controls = [toggleRef.current, ...Array.from(menuRef.current?.querySelectorAll('a') ?? [])];
+      if (event.shiftKey && document.activeElement === controls[0]) {
+        event.preventDefault();
+        controls.at(-1)?.focus();
+      } else if (!event.shiftKey && document.activeElement === controls.at(-1)) {
+        event.preventDefault();
+        controls[0]?.focus();
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
-  useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-      window.__lenis?.stop();
-    } else {
-      document.body.style.overflow = '';
-      window.__lenis?.start();
-    }
+    window.addEventListener('keydown', keydown);
     return () => {
-      document.body.style.overflow = '';
-      window.__lenis?.start();
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', keydown);
     };
-  }, [mobileOpen]);
+  }, [open]);
 
-  const handleSectionLink = (sectionId: string) => {
-    setMobileOpen(false);
-    if (!isHome) {
-      navigateTo('/');
-      window.setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-        }
-      }, 90);
-      return;
-    }
-
-    const target = document.getElementById(sectionId);
-    if (!target) return;
-    if (window.__lenis && !prefersReducedMotion) {
-      window.__lenis.scrollTo(target, { offset: -72 });
-    } else {
-      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    }
-  };
-
-  const handleLogoClick = () => {
-    setMobileOpen(false);
-    if (!isHome) {
-      navigateTo('/');
-      return;
-    }
-    if (window.__lenis && !prefersReducedMotion) {
-      window.__lenis.scrollTo(0);
-    } else {
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    }
-  };
-
-  const handleResumeClick = () => {
-    setMobileOpen(false);
-    if (personalInfo.links.resume) {
-      window.open(personalInfo.links.resume, '_blank', 'noopener,noreferrer');
-      return;
-    }
-    showToast(
-      'Résumé PDF not uploaded yet — place file in /public/resume/ and configure personal.ts.',
-      'neutral'
-    );
-  };
+  const homeLink = (id: string) => isHome ? `#${id}` : `/#${id}`;
 
   return (
-    <>
-      <motion.header
-        initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-        className={cn(
-          'fixed left-0 right-0 top-0 z-50 transition-all duration-300',
-          scrolled
-            ? 'bg-bg/95 py-3'
-            : 'bg-transparent py-5'
+    <header className="studio-nav" data-scrolled={scrolled || !isHome} data-hidden={hidden && !open && !reduced} data-open={open}>
+      <div className="studio-nav-inner section-container">
+        <a href={homeLink('hero')} className="studio-wordmark" onClick={() => setOpen(false)} aria-label="Ankan Paul home">
+          ANKAN<span>.</span>
+        </a>
+        <nav className="studio-nav-links" aria-label="Primary navigation">
+          {navigation.map(({ id, label }) => (
+            <a href={homeLink(id)} key={id} aria-current={active === id ? 'location' : undefined}>
+              <span className="studio-nav-roll"><span>{label}</span><span aria-hidden="true">{label}</span></span>
+            </a>
+          ))}
+        </nav>
+        {personalInfo.links.resume && (
+          <Magnet className="studio-nav-resume">
+            <a className="studio-outline studio-mono" href={personalInfo.links.resume} target="_blank" rel="noopener noreferrer">
+              Résumé <ArrowUpRight size={14} />
+            </a>
+          </Magnet>
         )}
-      >
-        <div className="section-container flex items-center justify-between gap-4">
-          {/* Left: Wordmark */}
-          <button
-            type="button"
-            onClick={handleLogoClick}
-            className="font-display text-xl md:text-2xl font-black tracking-[-0.04em] text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-[2px]"
-            aria-label="Ankan Paul — Home"
-          >
-            {personalInfo.wordmark}
-            <span className="text-accent">.</span>
-          </button>
+        <button
+          ref={toggleRef}
+          className="studio-menu-toggle"
+          type="button"
+          onClick={() => {
+            if (open) toggleRef.current?.focus();
+            setOpen(!open);
+          }}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+        ><span /><span /></button>
+      </div>
 
-          {/* Center: Desktop Nav */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-8"
-          >
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={`/#${item.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleSectionLink(item.id);
-                  }}
-                  aria-current={isActive ? 'location' : undefined}
-                  className={cn(
-                    'group relative py-1 text-sm font-medium tracking-tight transition-colors duration-200',
-                    isActive
-                      ? 'text-accent'
-                      : 'text-fg/65 hover:text-fg'
-                  )}
-                >
-                  <span className="relative block overflow-hidden">
-                    <span className="block transition-transform duration-300 ease-editorial group-hover:-translate-y-full">
-                      {item.label}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 block translate-y-full text-accent transition-transform duration-300 ease-editorial group-hover:translate-y-0"
-                    >
-                      {item.label}
-                    </span>
-                  </span>
-                  <span
-                    className={cn(
-                      'absolute bottom-0 left-0 h-[1.5px] bg-accent transition-all duration-300',
-                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                    )}
-                  />
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* Right: Resume + Mobile Toggle */}
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={handleResumeClick}
-              className="group hidden sm:inline-flex items-center gap-1.5 rounded-[4px] border border-fg/20 bg-fg/[0.03] px-4 py-1.5 text-xs font-mono uppercase tracking-[0.12em] text-fg transition-colors duration-200 hover:border-accent hover:text-accent"
-            >
-              <span>Résumé</span>
-              <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-navigation"
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-fg/20 bg-fg/[0.03] text-fg transition-colors hover:border-accent hover:text-accent md:hidden"
-            >
-              {mobileOpen ? (
-                <X className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Menu className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-          </div>
-        </div>
-      </motion.header>
-
-      {/* Accessible Mobile Navigation Menu */}
       <AnimatePresence>
-        {mobileOpen && (
+        {open && (
           <motion.div
+            ref={menuRef}
             id="mobile-navigation"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation"
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+            className="studio-mobile-menu section-container"
+            initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-bg px-6 pb-8 pt-24 md:hidden"
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduced ? 0 : 0.36 }}
           >
-            <nav aria-label="Mobile section links" className="flex flex-col gap-2">
-              {NAV_ITEMS.map((item, idx) => (
-                <a
-                  key={item.id}
-                  href={`/#${item.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleSectionLink(item.id);
-                  }}
-                  aria-current={activeSection === item.id ? 'location' : undefined}
-                  className="flex min-h-[56px] items-baseline justify-between py-3.5 font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-fg transition-colors active:text-accent hover:text-accent aria-[current=location]:text-accent"
+            <nav aria-label="Mobile navigation">
+              {navigation.map(({ id, label }, index) => (
+                <motion.a
+                  key={id}
+                  href={homeLink(id)}
+                  onClick={() => setOpen(false)}
+                  aria-current={active === id ? 'location' : undefined}
+                  initial={reduced ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.3, delay: reduced ? 0 : index * 0.045 }}
                 >
-                  <span>{item.label}</span>
-                  <span className="font-mono text-xs text-accent">
-                    [0{idx + 1}]
-                  </span>
-                </a>
+                  <small className="studio-mono">0{index + 1}</small>{label}<ArrowUpRight size={22} aria-hidden="true" />
+                </motion.a>
               ))}
             </nav>
-
-            <div className="flex flex-col gap-4 pt-8">
-              <button
-                type="button"
-                onClick={handleResumeClick}
-                className="inline-flex min-h-[48px] w-full items-center justify-between rounded-[4px] bg-accent px-5 py-3.5 text-sm font-semibold text-bg"
-              >
-                <span>Résumé</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg/55">
-                {personalInfo.locationLabel}
-              </p>
-            </div>
+            {personalInfo.links.resume && (
+              <a className="studio-outline studio-mono" href={personalInfo.links.resume} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+                Résumé <ArrowUpRight size={14} />
+              </a>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }

@@ -14,14 +14,15 @@ export function AchievementsSection() {
     <section
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="relative py-16 sm:py-28 lg:py-32"
+      className="studio-section education-section relative"
     >
       <div className="section-container">
         <FadeIn className="mb-10 sm:mb-14 md:mb-20">
           <div id="achievements-heading">
             <SectionHeading
-              title="THE JOURNEY."
-              label="[06 — EDUCATION & ACHIEVEMENTS]"
+              title="The journey."
+              label="06 / EDUCATION & ACHIEVEMENTS"
+              headingClassName="studio-display"
             />
           </div>
         </FadeIn>
@@ -34,7 +35,7 @@ export function AchievementsSection() {
               <span>Education</span>
             </div>
 
-            <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-fg sm:text-3xl">
+            <h3 className="mt-5 font-display text-2xl font-extrabold text-fg sm:text-3xl">
               {education.institution}
             </h3>
 
@@ -61,7 +62,7 @@ export function AchievementsSection() {
                         />
                         <span>{item.category}</span>
                       </div>
-                      <h4 className="mt-2 font-display text-lg font-bold tracking-tight text-fg sm:text-xl">
+                      <h4 className="mt-2 font-display text-lg font-bold text-fg sm:text-xl">
                         {item.title}
                       </h4>
                       <p className="mt-1.5 text-sm leading-relaxed text-fg/65">

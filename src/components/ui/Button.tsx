@@ -47,7 +47,7 @@ export function Button(props: ButtonProps) {
   } = props;
 
   const baseClasses =
-    'group inline-flex items-center justify-center gap-2 text-sm tracking-tight transition-colors duration-200 cursor-pointer select-none whitespace-nowrap';
+    'group inline-flex items-center justify-center gap-2 text-sm transition-colors duration-200 cursor-pointer select-none whitespace-nowrap';
   const classes = cn(baseClasses, getVariantClasses(variant), className);
 
   const arrowEl = showArrow ? (

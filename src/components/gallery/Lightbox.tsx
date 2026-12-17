@@ -1,9 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePrefersReducedMotion } from '../../hooks/useReducedMotion';
-import type { DesignWork } from '../../types';
-import { cn } from '../../utils/cn';
+import type { DesignGallerySlide, DesignWork } from '../../types';
 
 interface LightboxProps {
   items: DesignWork[];
@@ -13,224 +12,136 @@ interface LightboxProps {
   onNext: () => void;
 }
 
-export function Lightbox({
-  items,
-  activeIndex,
-  onClose,
-  onPrev,
-  onNext,
-}: LightboxProps) {
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const [slideState, setSlideState] = useState<{
-    itemId: string;
-    index: number;
-  }>({ itemId: '', index: 0 });
+function ArtworkImage({ slide }: { slide: DesignGallerySlide }) {
+  const [display, setDisplay] = useState(slide);
+  const [failed, setFailed] = useState('');
+  useEffect(() => {
+    if (display.src === slide.src) return;
+    let active = true;
+    const next = new Image();
+    next.src = slide.src;
+    next.decode().then(() => { if (active) setDisplay(slide); }, () => { if (active) setFailed(slide.src); });
+    return () => { active = false; };
+  }, [display.src, slide]);
+  return (
+    <>
+      <img src={display.src} alt={display.alt} width={display.width} height={display.height} draggable={false} />
+      {failed === slide.src && display.src !== slide.src && <p role="status">Image unavailable</p>}
+    </>
+  );
+}
 
-  const activeItem =
-    activeIndex !== null && activeIndex >= 0 && activeIndex < items.length
-      ? items[activeIndex]
-      : null;
-
-  const slides =
-    activeItem?.gallery && activeItem.gallery.length > 0
-      ? activeItem.gallery
-      : activeItem
-        ? [
-            {
-              src: activeItem.image,
-              alt: activeItem.alt,
-              label: activeItem.title,
-              width: activeItem.width,
-              height: activeItem.height,
-            },
-          ]
-        : [];
-
-  const slideIndex =
-    activeItem && slideState.itemId === activeItem.id
-      ? Math.min(slideState.index, Math.max(0, slides.length - 1))
-      : 0;
-  const currentSlide = slides[slideIndex] ?? null;
-
-  const handleStepPrev = useCallback(() => {
-    if (!activeItem) return;
-    if (slides.length > 1 && slideIndex > 0) {
-      setSlideState({ itemId: activeItem.id, index: slideIndex - 1 });
-      return;
+function ArtworkViewer({ items, activeIndex, onClose, onPrev, onNext }: LightboxProps & { activeIndex: number }) {
+  const reduced = usePrefersReducedMotion();
+  const close = useRef<HTMLButtonElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const active = items[activeIndex];
+  const [selection, setSelection] = useState({ id: '', index: 0 });
+  const slides = active.gallery?.length ? active.gallery : [{
+    src: active.image, alt: active.alt, label: active.title, width: active.width, height: active.height,
+  }];
+  const index = selection.id === active.id ? selection.index : 0;
+  const slide = slides[index];
+  const change = (step: -1 | 1) => {
+    const next = index + step;
+    if (next >= 0 && next < slides.length) setSelection({ id: active.id, index: next });
+    else {
+      setSelection({ id: '', index: 0 });
+      if (step < 0) onPrev();
+      else onNext();
     }
-    onPrev();
-  }, [activeItem, slides.length, slideIndex, onPrev]);
-
-  const handleStepNext = useCallback(() => {
-    if (!activeItem) return;
-    if (slides.length > 1 && slideIndex < slides.length - 1) {
-      setSlideState({ itemId: activeItem.id, index: slideIndex + 1 });
-      return;
-    }
-    onNext();
-  }, [activeItem, slides.length, slideIndex, onNext]);
+  };
 
   useEffect(() => {
-    if (!activeItem) return;
-
-    const prevOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    window.__lenis?.stop();
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      } else if (event.key === 'ArrowLeft') {
-        handleStepPrev();
-      } else if (event.key === 'ArrowRight') {
-        handleStepNext();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
+    close.current?.focus({ preventScroll: true });
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = prevOverflow;
-      window.__lenis?.start();
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
     };
-  }, [activeItem, onClose, handleStepPrev, handleStepNext]);
+  }, []);
 
   return (
-    <AnimatePresence>
-      {activeItem && activeIndex !== null && currentSlide && (
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeItem.title} — ${activeItem.category}`}
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
-          transition={{ duration: 0.22 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-bg/95 p-4 sm:p-8"
-          onClick={onClose}
+    <motion.div
+      className="studio-viewer"
+      role="dialog"
+      aria-modal="true"
+      aria-label={active.title}
+      initial={reduced ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reduced ? 0 : 0.36 }}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose();
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          change(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+        if (event.key === 'Tab') {
+          const buttons = event.currentTarget.querySelectorAll('button');
+          const first = buttons[0];
+          const last = buttons[buttons.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+          }
+        }
+      }}
+    >
+      <div className="studio-viewer-inner">
+        <header>
+          <span className="studio-mono">{active.category} / {index + 1} of {slides.length}</span>
+          <button type="button" ref={close} aria-label="Close artwork viewer" onClick={onClose}><X size={21} /></button>
+        </header>
+        <div
+          className="studio-viewer-image"
+          onTouchStart={(event) => {
+            const start = event.touches.length === 1 ? event.touches[0] : null;
+            if (!start) {
+              touch.current = null;
+              return;
+            }
+            touch.current = { x: start.clientX, y: start.clientY };
+          }}
+          onTouchCancel={() => { touch.current = null; }}
+          onTouchEnd={(event) => {
+            const start = touch.current;
+            touch.current = null;
+            const end = event.changedTouches[0];
+            if (!start || !end || event.touches.length > 0) return;
+            const x = end.clientX - start.x;
+            const y = end.clientY - start.y;
+            if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.25) change(x < 0 ? 1 : -1);
+          }}
         >
-          <div
-            className="relative flex max-h-[94vh] w-full max-w-5xl flex-col gap-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Top Bar */}
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-fg/60">
-                <span className="text-accent">
-                  [{String(activeIndex + 1).padStart(2, '0')} /{' '}
-                  {String(items.length).padStart(2, '0')}]
-                </span>
-                <span>·</span>
-                <span>{activeItem.category}</span>
-                {slides.length > 1 && (
-                  <>
-                    <span>·</span>
-                    <span className="text-fg">
-                      {currentSlide.label} ({slideIndex + 1}/{slides.length})
-                    </span>
-                  </>
-                )}
-              </div>
+          <ArtworkImage slide={slide} />
+          <button type="button" aria-label="Previous artwork" onClick={() => change(-1)}><ChevronLeft /></button>
+          <button type="button" aria-label="Next artwork" onClick={() => change(1)}><ChevronRight /></button>
+        </div>
+        {slides.length > 1 && <div className="studio-viewer-slides studio-mono" role="group" aria-label="Artwork in this collection">
+          {slides.map((item, itemIndex) => (
+            <button type="button" key={item.src} aria-pressed={index === itemIndex} onClick={() => setSelection({ id: active.id, index: itemIndex })}>{item.label}</button>
+          ))}
+        </div>}
+        <footer>
+          <div><h3>{active.title}</h3><span className="studio-mono">{active.context}</span></div>
+          {active.description && <p>{active.description}</p>}
+        </footer>
+      </div>
+    </motion.div>
+  );
+}
 
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={onClose}
-                aria-label="Close lightbox"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-fg/20 bg-fg/[0.03] text-fg transition-colors hover:border-accent hover:text-accent"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-
-            {/* Image Container */}
-            <div className="relative flex items-center justify-center overflow-hidden rounded-[6px] bg-fg/[0.02]">
-              <img
-                src={currentSlide.src}
-                alt={currentSlide.alt}
-                width={currentSlide.width}
-                height={currentSlide.height}
-                className="max-h-[52vh] sm:max-h-[60vh] w-auto object-contain"
-              />
-
-              {(items.length > 1 || slides.length > 1) && (
-                <>
-                  <button
-                    type="button"
-                    onClick={handleStepPrev}
-                    aria-label="Previous design work"
-                    className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-fg/20 bg-bg/90 text-fg transition-colors hover:border-accent hover:text-accent"
-                  >
-                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleStepNext}
-                    aria-label="Next design work"
-                    className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-fg/20 bg-bg/90 text-fg transition-colors hover:border-accent hover:text-accent"
-                  >
-                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                  </button>
-                </>
-              )}
-            </div>
-
-            {/* Series Thumbnails (when item has multiple pieces) */}
-            {slides.length > 1 && (
-              <div className="flex items-center gap-2.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {slides.map((slide, idx) => {
-                  const isActive = idx === slideIndex;
-                  return (
-                    <button
-                      key={slide.src}
-                      type="button"
-                      onClick={() =>
-                        setSlideState({ itemId: activeItem.id, index: idx })
-                      }
-                      className={cn(
-                        'flex shrink-0 items-center gap-2.5 rounded-[4px] border p-1.5 pr-3 text-left transition-colors',
-                        isActive
-                          ? 'border-accent bg-accent/[0.08] text-fg'
-                          : 'border-fg/15 bg-fg/[0.02] text-fg/60 hover:border-fg/30 hover:text-fg'
-                      )}
-                    >
-                      <img
-                        src={slide.src}
-                        alt=""
-                        width={48}
-                        height={36}
-                        className="h-9 w-12 rounded-[2px] object-cover bg-bg"
-                      />
-                      <span className="font-mono text-[11px] uppercase tracking-[0.1em]">
-                        {slide.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* Metadata Footer */}
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h3 className="font-display text-2xl font-bold tracking-tight text-fg">
-                  {activeItem.title}
-                </h3>
-                <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.12em] text-fg/55">
-                  {activeItem.context}
-                </p>
-              </div>
-              {activeItem.description && (
-                <p className="max-w-lg text-sm leading-relaxed text-fg/65">
-                  {activeItem.description}
-                </p>
-              )}
-            </div>
-          </div>
-        </motion.div>
-      )}
+export function Lightbox({ activeIndex, ...props }: LightboxProps) {
+  return (
+    <AnimatePresence>
+      {activeIndex !== null && props.items[activeIndex] && <ArtworkViewer key="artwork-viewer" activeIndex={activeIndex} {...props} />}
     </AnimatePresence>
   );
 }

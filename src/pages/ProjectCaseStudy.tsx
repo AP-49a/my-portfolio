@@ -53,7 +53,7 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
   return (
-    <main className="pb-24 pt-28 sm:pt-36">
+    <main className={`studio-case studio-case-${project.id} pb-24 pt-28 sm:pt-36`}>
       <div className="section-container">
         {/* Back Link */}
         <FadeIn>
@@ -83,7 +83,7 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
             )}
           </div>
 
-          <h1 className="display-heading mt-4 uppercase text-[clamp(3rem,9vw,7.5rem)]">
+          <h1 className="studio-display studio-case-title mt-4 uppercase">
             {project.name}
           </h1>
 

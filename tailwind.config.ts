@@ -12,7 +12,7 @@ const config: Config = {
       fontFamily: {
         display: ['Kanit', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        mono: ['IBM Plex Mono', 'monospace'],
       },
       borderRadius: {
         card: '6px',

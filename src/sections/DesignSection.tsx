@@ -1,28 +1,15 @@
-import { FadeIn } from '../components/animations/FadeIn';
 import { DesignGallery } from '../components/gallery/DesignGallery';
-import { SectionHeading } from '../components/ui/SectionHeading';
 
 export function DesignSection() {
   return (
-    <section
-      id="design"
-      aria-labelledby="design-heading"
-      className="relative py-16 sm:py-28 lg:py-32"
-    >
+    <section id="design" className="studio-section design-section" aria-labelledby="design-heading">
       <div className="section-container">
-        <FadeIn className="mb-8 sm:mb-12 md:mb-16">
-          <div id="design-heading">
-            <SectionHeading
-              title="BEYOND CODE."
-              label="[04 — DESIGN]"
-              subtitle="Technology is only one part of what I create."
-            />
-          </div>
-        </FadeIn>
-
-        <FadeIn delay={0.1}>
-          <DesignGallery />
-        </FadeIn>
+        <header className="design-header">
+          <span className="studio-mono studio-index">02 / VISUAL WORK</span>
+          <h2 id="design-heading" className="studio-display">Beyond<br />Code<span>.</span></h2>
+          <p>Posters, identities and event work collected from student communities and personal projects.</p>
+        </header>
+        <DesignGallery />
       </div>
     </section>
   );

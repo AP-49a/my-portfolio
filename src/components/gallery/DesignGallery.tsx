@@ -1,133 +1,159 @@
-import { Expand } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { motion, useDragControls } from 'framer-motion';
+import { ArrowUpRight, Grid2X2, Grip, Layers2, RotateCcw } from 'lucide-react';
+import { useRef, useState } from 'react';
+import type { RefObject } from 'react';
 import { designCategories, designWorks } from '../../data/designs';
-import type { DesignCategory } from '../../types';
-import { cn } from '../../utils/cn';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { usePrefersReducedMotion } from '../../hooks/useReducedMotion';
+import type { DesignCategory, DesignWork } from '../../types';
 import { Lightbox } from './Lightbox';
 
-export function DesignGallery() {
-  const [selectedCategory, setSelectedCategory] = useState<DesignCategory>('All');
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+const arrangements = [
+  { left: '5%', top: '16%', width: '27%', rotate: -5 },
+  { left: '28%', top: '5%', width: '25%', rotate: 4 },
+  { left: '51%', top: '24%', width: '26%', rotate: -4 },
+  { left: '71%', top: '8%', width: '24%', rotate: 5 },
+];
+const compactArrangements = [
+  { left: '4%', top: '5%', width: '53%', rotate: -4 },
+  { left: '44%', top: '10%', width: '52%', rotate: 4 },
+  { left: '6%', top: '47%', width: '54%', rotate: -3 },
+  { left: '44%', top: '61%', width: '51%', rotate: 4 },
+];
+const categories = designCategories.filter((category) => category === 'All' || designWorks.some((work) => work.category === category));
 
-  const activeCategories = useMemo(
-    () =>
-      designCategories.filter(
-        (category) =>
-          category === 'All' ||
-          designWorks.some((item) => item.category === category)
-      ),
-    []
+function Artwork({ work, index, count, arranged, compact, dragFromHandle, wall, z, raise, open }: {
+  work: DesignWork;
+  index: number;
+  count: number;
+  arranged: boolean;
+  compact: boolean;
+  dragFromHandle: boolean;
+  wall: RefObject<HTMLDivElement | null>;
+  z: number;
+  raise: () => void;
+  open: () => void;
+}) {
+  const moved = useRef(false);
+  const dragControls = useDragControls();
+  const reduced = usePrefersReducedMotion();
+  const wideLayout = count === 1
+    ? { left: '36%', top: '7%', width: '28%', rotate: -3 }
+    : count === 2
+      ? { left: index === 0 ? '22%' : '48%', top: index === 0 ? '11%' : '8%', width: '30%', rotate: index === 0 ? -5 : 4 }
+      : arrangements[index % arrangements.length];
+  const compactLayout = count === 1
+    ? { left: '18%', top: '7%', width: '64%', rotate: -3 }
+    : compactArrangements[index % compactArrangements.length];
+  const layout = compact ? compactLayout : wideLayout;
+
+  return (
+    <motion.figure
+      className="studio-artwork"
+      style={arranged ? { ...layout, zIndex: z } : undefined}
+      drag={arranged}
+      dragControls={dragControls}
+      dragListener={!dragFromHandle}
+      dragConstraints={wall}
+      dragElastic={0.06}
+      dragMomentum={!reduced && !dragFromHandle}
+      dragTransition={{ power: 0.18, timeConstant: 220, bounceStiffness: 350, bounceDamping: 35 }}
+      onPointerDown={() => { moved.current = false; }}
+      onDragStart={() => { moved.current = true; raise(); }}
+      onFocus={raise}
+    >
+      <button
+        type="button"
+        className="studio-artwork-open"
+        data-cursor={arranged && !dragFromHandle ? 'DRAG' : 'OPEN'}
+        aria-label={`Open ${work.title}`}
+        onClick={(event) => { if (!moved.current || event.detail === 0) open(); }}
+      >
+        <img src={work.image} alt={work.alt} width={work.width} height={work.height} loading="lazy" decoding="async" draggable={false} />
+        <span className="studio-artwork-expand" aria-hidden="true"><ArrowUpRight size={16} /></span>
+      </button>
+      {arranged && dragFromHandle && (
+        <span className="studio-artwork-grip" aria-hidden="true" data-cursor="DRAG" onPointerDown={(event) => dragControls.start(event)}>
+          <Grip size={20} />
+        </span>
+      )}
+      <figcaption>
+        <span>{work.title}</span>
+        <small className="studio-mono">{work.category}</small>
+      </figcaption>
+    </motion.figure>
   );
+}
 
-  const filteredItems = useMemo(() => {
-    if (selectedCategory === 'All') return designWorks;
-    return designWorks.filter((item) => item.category === selectedCategory);
-  }, [selectedCategory]);
+export function DesignGallery() {
+  const [category, setCategory] = useState<DesignCategory>('All');
+  const [mode, setMode] = useState<'wall' | 'grid' | null>(null);
+  const [version, setVersion] = useState(0);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [layers, setLayers] = useState<Record<string, number>>({});
+  const wall = useRef<HTMLDivElement>(null);
+  const pointerDesktop = useMediaQuery('(min-width: 960px) and (pointer: fine)');
+  const compact = useMediaQuery('(max-width: 959px)');
+  const reduced = usePrefersReducedMotion();
+  const arranged = mode === 'wall' || (mode === null && pointerDesktop);
+  const items = designWorks.filter((work) => category === 'All' || category === work.category);
 
-  const handlePrev = () => {
-    setLightboxIndex((prev) => {
-      if (prev === null || filteredItems.length === 0) return null;
-      return (prev - 1 + filteredItems.length) % filteredItems.length;
-    });
-  };
-
-  const handleNext = () => {
-    setLightboxIndex((prev) => {
-      if (prev === null || filteredItems.length === 0) return null;
-      return (prev + 1) % filteredItems.length;
-    });
+  const reset = () => {
+    setLayers({});
+    setVersion((current) => current + 1);
   };
 
   return (
     <div>
-      {/* Category Filter Tabs (scrollable horizontal rail on narrow mobile) */}
-      <div
-        role="tablist"
-        aria-label="Design work categories"
-        className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mb-10 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {activeCategories.map((category) => {
-          const isActive = selectedCategory === category;
-          return (
-            <button
-              key={category}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => {
-                setSelectedCategory(category);
-                setLightboxIndex(null);
-              }}
-              className={cn(
-                'min-h-[40px] shrink-0 whitespace-nowrap rounded-[4px] border px-4 py-2 font-mono text-xs uppercase tracking-[0.1em] transition-colors duration-200',
-                isActive
-                  ? 'border-accent bg-accent text-bg font-semibold'
-                  : 'border-fg/15 bg-fg/[0.02] text-fg/65 hover:border-accent/50 hover:text-fg'
-              )}
-            >
-              {category}
-            </button>
-          );
-        })}
+      <div className="studio-gallery-toolbar studio-mono">
+        <div aria-label="Design work categories" role="group" className="studio-gallery-filters">
+          {categories.map((item) => (
+            <button key={item} type="button" aria-pressed={category === item} onClick={() => {
+              setCategory(item);
+              reset();
+            }}>{item}</button>
+          ))}
+        </div>
+        <div className="studio-gallery-modes" role="group" aria-label="Gallery layout">
+          <button type="button" aria-pressed={arranged} onClick={() => setMode('wall')}><Layers2 size={14} /> Freeform</button>
+          <button type="button" aria-pressed={!arranged} onClick={() => setMode('grid')}><Grid2X2 size={14} /> Grid</button>
+          {arranged && <button type="button" onClick={reset}><RotateCcw size={14} /> Reset layout</button>}
+        </div>
       </div>
-
-      {/* Editorial Masonry Grid */}
-      <div
-        className={cn(
-          'columns-1 gap-5 sm:columns-2',
-          filteredItems.length >= 5 && 'lg:columns-3'
-        )}
+      {arranged && (
+        <p className="studio-gallery-hint studio-mono">
+          {pointerDesktop ? 'Drag to arrange · Click to open' : 'Drag the grips to arrange · Tap artwork to open'}
+        </p>
+      )}
+      <motion.div
+        ref={wall}
+        key={`${version}-${arranged}-${compact}`}
+        className={arranged ? 'studio-gallery-wall' : 'studio-gallery-grid'}
+        data-compact={compact}
+        data-grips={!pointerDesktop}
+        data-filtered={items.length < 3}
+        initial={reduced ? false : { opacity: 0.45 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: reduced ? 0 : 0.38 }}
       >
-        {filteredItems.map((work, index) => (
-          <figure
-            key={work.id}
-            className="group mb-5 break-inside-avoid"
-          >
-            <button
-              type="button"
-              onClick={() => setLightboxIndex(index)}
-              className="relative block w-full overflow-hidden rounded-[6px] bg-fg/[0.02] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              aria-label={`Open ${work.title} (${work.category}) in lightbox`}
-            >
-              <img
-                src={work.image}
-                alt={work.alt}
-                width={work.width}
-                height={work.height}
-                loading="lazy"
-                className="w-full h-auto object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
-              />
-              {work.gallery && work.gallery.length > 1 && (
-                <span className="absolute left-3 top-3 rounded-[3px] border border-accent/40 bg-bg/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-accent">
-                  {work.gallery.length} Works
-                </span>
-              )}
-              <span
-                aria-hidden="true"
-                className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-fg/20 bg-bg/85 text-fg opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100"
-              >
-                <Expand className="h-3.5 w-3.5" />
-              </span>
-            </button>
-
-            <figcaption className="mt-2.5 flex items-baseline justify-between gap-3 px-1">
-              <span className="text-sm font-medium text-fg">
-                {work.title}
-              </span>
-              <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-fg/55">
-                {work.category}
-              </span>
-            </figcaption>
-          </figure>
+        {items.map((work, index) => (
+          <Artwork key={work.id} work={work} index={index} count={items.length} wall={wall} arranged={arranged}
+            compact={compact}
+            dragFromHandle={!pointerDesktop}
+            z={layers[work.id] ?? index + 1}
+            raise={() => { if (arranged) setLayers((current) => ({
+              ...current, [work.id]: Math.max(items.length, ...Object.values(current)) + 1,
+            })); }}
+            open={() => setActiveIndex(index)}
+          />
         ))}
-      </div>
-
+      </motion.div>
       <Lightbox
-        items={filteredItems}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onPrev={handlePrev}
-        onNext={handleNext}
+        items={items}
+        activeIndex={activeIndex}
+        onClose={() => setActiveIndex(null)}
+        onPrev={() => setActiveIndex((index) => index === null ? null : (index - 1 + items.length) % items.length)}
+        onNext={() => setActiveIndex((index) => index === null ? null : (index + 1) % items.length)}
       />
     </div>
   );

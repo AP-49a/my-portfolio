@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --color-bg: #0E0E14;
-  --color-fg: #F0EFF5;
+  --color-bg: #0D0D12;
+  --color-fg: #F3F2F8;
   --color-accent: #A78BFA;
 
-  --bg-rgb: 14 14 20;
-  --fg-rgb: 240 239 245;
+  --bg-rgb: 13 13 18;
+  --fg-rgb: 243 242 248;
   --accent-rgb: 167 139 250;
 
   --surface-1: rgba(240, 239, 245, 0.025);
@@ -36,6 +36,7 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-size: 16px;
     line-height: 1.6;
+    letter-spacing: 0.018em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -78,7 +79,7 @@
   font-family: 'Kanit', sans-serif;
   color: var(--color-fg);
   font-weight: 900;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.015em;
   line-height: 0.9;
 }
 
