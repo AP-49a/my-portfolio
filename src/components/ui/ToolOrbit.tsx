@@ -4,12 +4,36 @@ import { usePrefersReducedMotion } from '../../hooks/useReducedMotion';
 import { orbitTools } from './ToolLogos';
 
 const TURN = Math.PI * 2;
-const TILT = -12;
+const TILT = -16;
 const COS_TILT = Math.cos(TILT * Math.PI / 180);
 const SIN_TILT = Math.sin(TILT * Math.PI / 180);
 const RX = 174;
-const RY = 48;
+const RY = 44;
 const START_ANGLE = 0.4;
+
+function OrbitTrack({ front }: { front: boolean }) {
+  const gradientId = useId();
+
+  return (
+    <svg className={`hero-orbit-track hero-orbit-${front ? 'front' : 'back'}`} viewBox="0 0 400 180" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2={front ? RY : -RY}>
+          <stop offset="0" stopColor="#A78BFA" stopOpacity=".35" />
+          <stop offset=".3" stopColor="#A78BFA" stopOpacity={front ? .43 : .32} />
+          <stop offset=".72" stopColor="#A78BFA" stopOpacity={front ? .62 : .25} />
+          <stop offset="1" stopColor="#A78BFA" stopOpacity={front ? .68 : .23} />
+        </linearGradient>
+      </defs>
+      <path
+        d={`M -${RX} 0 A ${RX} ${RY} 0 0 ${front ? 0 : 1} ${RX} 0`}
+        transform={`translate(200 90) rotate(${TILT})`}
+        stroke={`url(#${gradientId})`}
+        strokeWidth="1.25"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
 
 function badgePose(index: number, offset: number) {
   const angle = TURN * index / orbitTools.length + offset;
@@ -32,7 +56,6 @@ export function ToolOrbit({ children }: { children: ReactNode }) {
   const angle = useRef(START_ANGLE);
   const labelTimer = useRef<number | undefined>(undefined);
   const [selectedTool, setSelectedTool] = useState('');
-  const frontGradientId = useId();
 
   useEffect(() => () => window.clearTimeout(labelTimer.current), []);
 
@@ -125,21 +148,9 @@ export function ToolOrbit({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <svg className="hero-orbit-track hero-orbit-back" viewBox="0 0 400 180" fill="none" aria-hidden="true">
-        <path d={`M -${RX} 0 A ${RX} ${RY} 0 0 1 ${RX} 0`} transform={`translate(200 90) rotate(${TILT})`}
-          stroke="#A78BFA" strokeOpacity=".25" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-      </svg>
+      <OrbitTrack front={false} />
       {children}
-      <svg className="hero-orbit-track hero-orbit-front" viewBox="0 0 400 180" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id={frontGradientId} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2={RY}>
-            <stop offset="0" stopColor="#A78BFA" stopOpacity=".25" />
-            <stop offset="1" stopColor="#A78BFA" stopOpacity=".65" />
-          </linearGradient>
-        </defs>
-        <path d={`M ${RX} 0 A ${RX} ${RY} 0 0 1 -${RX} 0`} transform={`translate(200 90) rotate(${TILT})`}
-          stroke={`url(#${frontGradientId})`} strokeWidth="1" vectorEffect="non-scaling-stroke" />
-      </svg>
+      <OrbitTrack front />
       <div className="hero-orbit-track hero-orbit-tools" ref={orbit} role="group" aria-label="Tools in orbit">
         {orbitTools.map((tool, index) => {
           const pose = badgePose(index, START_ANGLE);

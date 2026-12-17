@@ -123,8 +123,8 @@ section[id], main[id] { scroll-margin-top: var(--studio-header); }
   .hero-name-swap[data-bengali='preview']:hover span + span { opacity: 1; translate: none; }
 }
 .hero-portrait-scene {
-  --hero-orbit-width: min(59vw, 55rem);
-  --hero-orbit-center: 65%;
+  --hero-orbit-width: min(63vw, 57rem);
+  --hero-orbit-center: 67%;
   position: absolute;
   z-index: 3;
   left: 50%;
