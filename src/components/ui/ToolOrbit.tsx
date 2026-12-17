@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { usePrefersReducedMotion } from '../../hooks/useReducedMotion';
 import { orbitTools } from './ToolLogos';
 
@@ -10,8 +10,47 @@ const SIN_TILT = Math.sin(TILT * Math.PI / 180);
 const RX = 174;
 const RY = 44;
 const START_ANGLE = 0.4;
+const HALF_STEPS = 256;
+const STEP_ANGLE = Math.PI / HALF_STEPS;
+const SAMPLE_MARGIN = RX * STEP_ANGLE;
 
-function OrbitTrack({ front }: { front: boolean }) {
+function trackPoint(angle: number) {
+  return { x: RX * Math.cos(angle), y: RY * Math.sin(angle) };
+}
+
+const trackSamples = Array.from({ length: 2 * HALF_STEPS + 1 }, (_, index) => trackPoint(index * STEP_ANGLE));
+
+function trackArc(start: number, end: number) {
+  if (end <= start) return '';
+  const from = trackPoint(start);
+  const to = trackPoint(end);
+  return `M ${from.x.toFixed(3)} ${from.y.toFixed(3)} A ${RX} ${RY} 0 0 1 ${to.x.toFixed(3)} ${to.y.toFixed(3)} `;
+}
+
+function visibleTrack(clearances: number[], first: number) {
+  const last = first + HALF_STEPS;
+  let start = clearances[first] >= 0 ? first * STEP_ANGLE : null;
+  let path = '';
+
+  for (let index = first + 1; index <= last; index++) {
+    const before = clearances[index - 1];
+    const after = clearances[index];
+    if ((before >= 0) === (after >= 0)) continue;
+
+    // Interpolate the gap edge so it moves smoothly between samples.
+    const edge = (index - 1 + before / (before - after)) * STEP_ANGLE;
+    if (start === null) {
+      start = edge;
+    } else {
+      path += trackArc(start, edge);
+      start = null;
+    }
+  }
+
+  return start === null ? path : path + trackArc(start, last * STEP_ANGLE);
+}
+
+function OrbitTrack({ front, pathRef }: { front: boolean; pathRef: Ref<SVGPathElement> }) {
   const gradientId = useId();
 
   return (
@@ -25,10 +64,11 @@ function OrbitTrack({ front }: { front: boolean }) {
         </linearGradient>
       </defs>
       <path
-        d={`M -${RX} 0 A ${RX} ${RY} 0 0 ${front ? 0 : 1} ${RX} 0`}
+        ref={pathRef}
         transform={`translate(200 90) rotate(${TILT})`}
         stroke={`url(#${gradientId})`}
         strokeWidth="1.25"
+        strokeLinecap="round"
         vectorEffect="non-scaling-stroke"
       />
     </svg>
@@ -37,22 +77,29 @@ function OrbitTrack({ front }: { front: boolean }) {
 
 function badgePose(index: number, offset: number) {
   const angle = TURN * index / orbitTools.length + offset;
-  const depth = Math.sin(angle);
-  const x = RX * Math.cos(angle);
-  const y = RY * depth;
-  const left = (200 + x * COS_TILT - y * SIN_TILT) / 400;
-  const top = (90 + x * SIN_TILT + y * COS_TILT) / 400;
+  const { x, y } = trackPoint(angle);
+  const depth = y / RY;
+  const centerX = 200 + x * COS_TILT - y * SIN_TILT;
+  const centerY = 90 + x * SIN_TILT + y * COS_TILT;
+  const left = centerX / 400;
+  const top = centerY / 400;
+  const scale = 0.92 + depth * 0.08;
 
   return {
+    x,
+    y,
+    scale,
     left,
     behind: depth < 0,
-    transform: `translate3d(calc(var(--hero-orbit-width) * ${left}), calc(var(--hero-orbit-width) * ${top}), 0) translate(-50%, -50%) scale(${0.92 + depth * 0.08})`,
+    transform: `translate3d(calc(var(--hero-orbit-width) * ${left}), calc(var(--hero-orbit-width) * ${top}), 0) translate(-50%, -50%) scale(${scale})`,
   };
 }
 
 export function ToolOrbit({ children }: { children: ReactNode }) {
   const reduced = usePrefersReducedMotion();
   const orbit = useRef<HTMLDivElement>(null);
+  const frontPath = useRef<SVGPathElement>(null);
+  const backPath = useRef<SVGPathElement>(null);
   const angle = useRef(START_ANGLE);
   const labelTimer = useRef<number | undefined>(undefined);
   const [selectedTool, setSelectedTool] = useState('');
@@ -67,7 +114,9 @@ export function ToolOrbit({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const element = orbit.current;
-    if (!element || !element.parentElement) return;
+    const front = frontPath.current;
+    const back = backPath.current;
+    if (!element || !element.parentElement || !front || !back) return;
 
     const scene = element.parentElement;
     const badges = Array.from(element.querySelectorAll<HTMLElement>('.hero-orbit-badge'));
@@ -75,19 +124,39 @@ export function ToolOrbit({ children }: { children: ReactNode }) {
     let previousTime = 0;
     let visible = false;
     let coveredHalfWidth = 0;
+    let badgeRadius = 0;
+    let lineClearance = 0;
     let activatedBadge: HTMLButtonElement | null = null;
 
     const paint = () => {
-      badges.forEach((badge, index) => {
-        const { left, behind, transform } = badgePose(index, angle.current);
+      const gaps = badges.map((badge, index) => {
+        const { x, y, scale, left, behind, transform } = badgePose(index, angle.current);
         badge.style.transform = transform;
         badge.toggleAttribute('data-behind', behind);
         badge.toggleAttribute('data-covered', behind && Math.abs(left - 0.5) < coveredHalfWidth);
+        const radius = badgeRadius * scale + lineClearance;
+        return { x, y, radiusSquared: radius * radius };
       });
+      const clearances = trackSamples.map((point) => {
+        let clearance = Infinity;
+        for (const gap of gaps) {
+          const dx = point.x - gap.x;
+          const dy = point.y - gap.y;
+          clearance = Math.min(clearance, dx * dx + dy * dy - gap.radiusSquared);
+        }
+        return clearance;
+      });
+      front.setAttribute('d', visibleTrack(clearances, 0));
+      back.setAttribute('d', visibleTrack(clearances, HALF_STEPS));
     };
     const measure = () => {
       // Leave a rear badge clickable at the shoulders, but avoid invisible hits through the torso.
-      coveredHalfWidth = 0.3 * scene.clientWidth / Math.max(element.clientWidth, 1);
+      const orbitWidth = Math.max(element.getBoundingClientRect().width, 1);
+      const badgeWidth = badges[0]?.querySelector('button')?.offsetWidth ?? 0;
+      badgeRadius = 200 * badgeWidth / orbitWidth;
+      // Leave room for the rounded stroke cap and the distance between samples.
+      lineClearance = 400 * 4 / orbitWidth + SAMPLE_MARGIN;
+      coveredHalfWidth = 0.3 * scene.clientWidth / orbitWidth;
       paint();
     };
     const resize = new ResizeObserver(measure);
@@ -148,9 +217,9 @@ export function ToolOrbit({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <OrbitTrack front={false} />
+      <OrbitTrack front={false} pathRef={backPath} />
       {children}
-      <OrbitTrack front />
+      <OrbitTrack front pathRef={frontPath} />
       <div className="hero-orbit-track hero-orbit-tools" ref={orbit} role="group" aria-label="Tools in orbit">
         {orbitTools.map((tool, index) => {
           const pose = badgePose(index, START_ANGLE);
