@@ -57,10 +57,10 @@ function OrbitTrack({ front, pathRef }: { front: boolean; pathRef: Ref<SVGPathEl
     <svg className={`hero-orbit-track hero-orbit-${front ? 'front' : 'back'}`} viewBox="0 0 400 180" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2={front ? RY : -RY}>
-          <stop offset="0" stopColor="#A78BFA" stopOpacity=".35" />
-          <stop offset=".3" stopColor="#A78BFA" stopOpacity={front ? .43 : .32} />
-          <stop offset=".72" stopColor="#A78BFA" stopOpacity={front ? .62 : .25} />
-          <stop offset="1" stopColor="#A78BFA" stopOpacity={front ? .68 : .23} />
+          <stop offset="0" stopColor="var(--accent-on-dark)" stopOpacity=".35" />
+          <stop offset=".3" stopColor="var(--accent-on-dark)" stopOpacity={front ? .43 : .32} />
+          <stop offset=".72" stopColor="var(--accent-on-dark)" stopOpacity={front ? .62 : .25} />
+          <stop offset="1" stopColor="var(--accent-on-dark)" stopOpacity={front ? .68 : .23} />
         </linearGradient>
       </defs>
       <path

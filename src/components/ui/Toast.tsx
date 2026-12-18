@@ -48,7 +48,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <span
                 className={
                   toast.tone === 'accent'
-                    ? 'flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] bg-accent text-bg'
+                    ? 'flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] bg-accent text-pearl'
                     : 'flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] bg-fg/15 text-fg'
                 }
                 aria-hidden="true"

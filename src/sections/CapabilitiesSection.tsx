@@ -25,7 +25,7 @@ export function CapabilitiesSection() {
               <div className="group grid grid-cols-1 gap-4 md:grid-cols-12 md:items-start md:gap-8">
                 {/* Oversized Number */}
                 <div className="md:col-span-2">
-                  <span className="font-display text-4xl font-black tracking-[-0.04em] text-accent/80 transition-colors group-hover:text-accent sm:text-5xl">
+                  <span className="font-display text-4xl font-black tracking-[-0.04em] text-accent-ink/80 transition-colors group-hover:text-accent-ink sm:text-5xl">
                     {cap.number}
                   </span>
                 </div>

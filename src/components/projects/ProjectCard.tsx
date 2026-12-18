@@ -66,7 +66,7 @@ export function ProjectCard({
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-baseline gap-3">
-                  <span className="font-display text-3xl font-black leading-none tracking-[-0.04em] text-accent">
+                  <span className="font-display text-3xl font-black leading-none tracking-[-0.04em] text-accent-ink">
                     {project.number}
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-fg/55">
@@ -75,7 +75,7 @@ export function ProjectCard({
                 </div>
 
                 {project.status && (
-                  <span className="rounded-[3px] border border-accent/35 bg-accent/[0.08] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-accent">
+                  <span className="rounded-[3px] border border-accent/35 bg-accent/[0.08] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-accent-ink">
                     {project.status}
                   </span>
                 )}
@@ -194,7 +194,7 @@ export function ProjectCard({
                 </div>
                 <figcaption className="flex items-center justify-between px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-fg/60">
                   <span>{project.images.primary.label}</span>
-                  <ArrowUpRight className="h-3 w-3 text-accent" aria-hidden="true" />
+                  <ArrowUpRight className="h-3 w-3 text-accent-ink" aria-hidden="true" />
                 </figcaption>
               </figure>
 

@@ -27,7 +27,7 @@ export function SectionHeading({
       )}
     >
       {label && (
-        <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent mb-4 block">
+        <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent-ink mb-4 block">
           {label}
         </span>
       )}

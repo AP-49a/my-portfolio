@@ -47,20 +47,25 @@
   animation-play-state: paused;
 }
 
+.studio-ripple-layer { position: fixed; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+
 .pointer-ripple {
+  --ripple-rgb: var(--pearl-rgb);
   position: absolute;
-  width: 9rem;
+  width: clamp(4rem, 7vw, 6.5rem);
   aspect-ratio: 1;
-  border: 1px solid rgb(var(--accent-rgb) / 0.32);
+  border: 1px solid rgb(var(--ripple-rgb) / .24);
   border-radius: 50%;
-  animation: pointer-ripple 800ms cubic-bezier(0.18, 0.6, 0.3, 1) both;
+  animation: pointer-ripple 680ms cubic-bezier(0.18, 0.6, 0.3, 1) both;
 }
+
+.pointer-ripple[data-tone='light'] { --ripple-rgb: var(--crimson-rgb); }
 
 .pointer-ripple::after {
   content: '';
   position: absolute;
   inset: 14%;
-  border: 1px solid rgb(var(--accent-rgb) / 0.17);
+  border: 1px solid rgb(var(--ripple-rgb) / .10);
   border-radius: inherit;
 }
 
@@ -76,8 +81,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pointer-ripple {
-    visibility: hidden;
+  .studio-ripple-layer {
+    display: none;
   }
 
   .animate-scroll-line,

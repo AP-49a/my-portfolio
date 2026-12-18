@@ -94,7 +94,7 @@ function ArtworkViewer({ items, activeIndex, onClose, onPrev, onNext }: Lightbox
         }
       }}
     >
-      <div className="studio-viewer-inner">
+      <div className="studio-viewer-inner" data-lenis-prevent>
         <header>
           <span className="studio-mono">{active.category} / {index + 1} of {slides.length}</span>
           <button type="button" ref={close} aria-label="Close artwork viewer" onClick={onClose}><X size={21} /></button>

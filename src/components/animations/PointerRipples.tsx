@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { usePrefersReducedMotion } from '../../hooks/useReducedMotion';
 
 const MIN_INTERVAL_MS = 65;
-const MIN_DISTANCE_PX = 24;
+const MIN_DISTANCE_PX = 16;
 
 export function PointerRipples() {
   const layerRef = useRef<HTMLDivElement>(null);
@@ -15,7 +15,8 @@ export function PointerRipples() {
     let lastRipple: { x: number; y: number; time: number } | undefined;
 
     const handlePointerMove = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') return;
+      if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
+      if (event.target.closest('[aria-modal="true"], .studio-mobile-menu')) return;
 
       const { clientX: x, clientY: y, timeStamp: time } = event;
       if (
@@ -28,6 +29,7 @@ export function PointerRipples() {
 
       const ripple = document.createElement('span');
       ripple.className = 'pointer-ripple';
+      if (event.target.closest('.work-section, .about-section')) ripple.dataset.tone = 'light';
       ripple.style.left = `${x}px`;
       ripple.style.top = `${y}px`;
       ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
@@ -48,7 +50,7 @@ export function PointerRipples() {
     <div
       ref={layerRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      className="studio-ripple-layer"
     />
   );
 }

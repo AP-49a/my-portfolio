@@ -22,24 +22,40 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     if (prefersReducedMotion || isTouch) return;
 
     const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.5,
+      lerp: 0.075,
+      wheelMultiplier: 0.72,
+      autoRaf: true,
     });
 
     window.__lenis = lenis;
 
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = window.requestAnimationFrame(raf);
+    const syncScrollLock = () => {
+      if (document.body.style.overflow === 'hidden') lenis.stop();
+      else lenis.start();
     };
+    const bodyObserver = new MutationObserver(syncScrollLock);
+    bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['style'] });
+    syncScrollLock();
 
-    rafId = window.requestAnimationFrame(raf);
+    const reset = () => lenis.reset();
+    const onAnchor = (event: MouseEvent) => {
+      if (event.defaultPrevented || !(event.target instanceof Element)) return;
+      const anchor = event.target.closest<HTMLAnchorElement>('a[href]');
+      if (anchor?.hash && anchor.origin === window.location.origin && anchor.pathname === window.location.pathname) reset();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || lenis.isScrolling !== 'smooth') return;
+      if (['Tab', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) reset();
+    };
+    window.addEventListener('popstate', reset);
+    window.addEventListener('click', onAnchor);
+    window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      bodyObserver.disconnect();
+      window.removeEventListener('popstate', reset);
+      window.removeEventListener('click', onAnchor);
+      window.removeEventListener('keydown', onKeyDown);
       lenis.destroy();
       if (window.__lenis === lenis) {
         delete window.__lenis;

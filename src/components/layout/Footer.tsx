@@ -13,7 +13,10 @@ export function Footer() {
           {personalInfo.links.linkedin && <a href={personalInfo.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
         </div>
         <span>© {currentYear} Ankan Paul</span>
-        <button type="button" onClick={() => window.scrollTo({ top: 0 })}>
+        <button type="button" onClick={() => {
+          window.__lenis?.reset();
+          window.scrollTo({ top: 0 });
+        }}>
           Back to top <ArrowUp size={15} />
         </button>
       </div>

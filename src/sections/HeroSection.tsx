@@ -79,9 +79,18 @@ export function HeroSection() {
 
       <div className="hero-discipline hero-discipline-dev">
         <span>Developer</span>
+        <div className="hero-annotations-dev studio-mono" aria-hidden="true">
+          <code>const build = () =&gt; iterate();</code>
+          <span>TYPE / FUNCTION / FORM</span>
+        </div>
       </div>
       <div className="hero-discipline hero-discipline-design">
         <span>Designer</span>
+        <svg viewBox="12 8 270 142" className="hero-annotations-design" aria-hidden="true" fill="none">
+          <path d="M20 132C60 9 153 166 273 30" stroke="currentColor" vectorEffect="non-scaling-stroke" />
+          <path d="M20 132L58 15M273 30L212 107M34 34H246V142H34Z" stroke="currentColor" strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />
+          <path d="M17 129h6v6h-6zM55 12h6v6h-6zM270 27h6v6h-6zM209 104h6v6h-6z" fill="currentColor" />
+        </svg>
       </div>
 
       <motion.div
@@ -98,15 +107,6 @@ export function HeroSection() {
           )}
         </ToolOrbit>
       </motion.div>
-
-      <div className="hero-annotations-dev studio-mono" aria-hidden="true">
-        <span>const build = () =&gt; iterate();</span><span>TYPE / FUNCTION / FORM</span>
-      </div>
-      <svg viewBox="0 0 300 170" className="hero-annotations-design" aria-hidden="true" fill="none">
-        <path d="M20 132C60 9 153 166 273 30" stroke="currentColor" />
-        <path d="M20 132L58 15M273 30L212 107M34 34H246V142H34Z" stroke="currentColor" strokeDasharray="3 5" />
-        <path d="M17 129h6v6h-6zM55 12h6v6h-6zM270 27h6v6h-6zM209 104h6v6h-6z" fill="currentColor" />
-      </svg>
 
       <motion.div className="hero-bottom" style={reduced ? undefined : { opacity: supportOpacity }}>
         <div className="hero-intro">

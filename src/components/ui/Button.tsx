@@ -26,14 +26,14 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 function getVariantClasses(variant: ButtonVariant): string {
   if (variant === 'primary') {
-    return 'min-h-[44px] bg-accent text-bg border border-accent hover:bg-fg hover:border-fg px-5 py-2.5 rounded-[4px] font-semibold';
+    return 'min-h-[44px] bg-accent text-pearl border border-accent hover:bg-[var(--button-hover-bg)] hover:border-[color:var(--button-hover-bg)] hover:text-[color:var(--button-hover-ink)] px-5 py-2.5 rounded-[4px] font-semibold';
   }
 
   if (variant === 'secondary') {
-    return 'min-h-[44px] bg-fg/[0.025] text-fg border border-fg/20 hover:border-accent hover:text-accent hover:bg-accent/[0.08] px-5 py-2.5 rounded-[4px] font-medium';
+    return 'min-h-[44px] bg-transparent text-fg border border-fg/20 hover:border-accent-ink hover:text-accent-ink hover:bg-accent/[0.08] px-5 py-2.5 rounded-[4px] font-medium';
   }
 
-  return 'bg-transparent text-fg hover:text-accent px-0 py-1 font-medium';
+  return 'bg-transparent text-fg hover:text-accent-ink px-0 py-1 font-medium';
 }
 
 export function Button(props: ButtonProps) {

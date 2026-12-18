@@ -8,6 +8,8 @@ const config: Config = {
         bg: 'rgb(var(--bg-rgb) / <alpha-value>)',
         fg: 'rgb(var(--fg-rgb) / <alpha-value>)',
         accent: 'rgb(var(--accent-rgb) / <alpha-value>)',
+        'accent-ink': 'rgb(var(--accent-ink-rgb) / <alpha-value>)',
+        pearl: 'rgb(var(--pearl-rgb) / <alpha-value>)',
       },
       fontFamily: {
         display: ['Kanit', 'sans-serif'],

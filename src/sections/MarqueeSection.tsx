@@ -22,7 +22,7 @@ function MarqueeCard({ tile }: { tile: MarqueeTile }) {
         <span className="truncate text-xs font-medium text-fg">
           {tile.title}
         </span>
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-fg/55 group-hover:text-accent transition-colors">
+        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-fg/55 group-hover:text-accent-ink transition-colors">
           {tile.category}
         </span>
       </figcaption>
@@ -56,7 +56,7 @@ export function MarqueeSection() {
       className="relative overflow-hidden py-12 sm:py-16 lg:py-20"
     >
       <div className="section-container mb-6 sm:mb-8 flex items-center justify-between gap-4">
-        <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-accent">
+        <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-accent-ink">
           [VISUAL INDEX — INTERFACES &amp; DESIGN STUDIES]
         </span>
         <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-fg/45 sm:hidden">

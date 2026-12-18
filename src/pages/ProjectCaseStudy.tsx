@@ -54,7 +54,7 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
           <button
             type="button"
             onClick={() => navigateTo('/')}
-            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-fg/65 transition-colors hover:text-accent"
+            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-fg/65 transition-colors hover:text-accent-ink"
           >
             <ArrowLeft
               className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
@@ -67,11 +67,11 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
         {/* Header */}
         <FadeIn delay={0.06} className="mt-8">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent-ink">
               [{project.number} — {project.category}]
             </span>
             {project.status && (
-              <span className="rounded-[3px] border border-accent/35 bg-accent/[0.08] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
+              <span className="rounded-[3px] border border-pearl/15 bg-accent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-pearl">
                 {project.status}
               </span>
             )}
@@ -169,7 +169,7 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
         <div className="mt-14 grid grid-cols-1 gap-8 sm:mt-20 lg:grid-cols-12">
           <FadeIn className="space-y-8 lg:col-span-8">
             <div>
-              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
+              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-accent-ink">
                 Context
               </h2>
               <p className="mt-3 text-base leading-relaxed text-fg/65">
@@ -178,10 +178,10 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
             </div>
 
             <div>
-              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
+              <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-accent-ink">
                 Approach
               </h2>
-              <ul className="mt-4 list-disc space-y-3 pl-5 marker:text-accent">
+              <ul className="mt-4 list-disc space-y-3 pl-5 marker:text-accent-ink">
                 {project.caseStudy.approach.map((point, idx) => (
                   <li key={idx} className="text-base leading-relaxed text-fg/65">
                     {point}
@@ -227,7 +227,7 @@ export default function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
                 {nextProject.name}
               </p>
             </div>
-            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-accent">
+            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-accent-ink">
               <span>View Case Study</span>
               <ArrowUpRight
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

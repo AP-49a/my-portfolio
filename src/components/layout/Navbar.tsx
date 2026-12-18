@@ -115,6 +115,7 @@ export function Navbar({ currentPath }: { currentPath: string }) {
             ref={menuRef}
             id="mobile-navigation"
             className="studio-mobile-menu section-container"
+            data-lenis-prevent
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
