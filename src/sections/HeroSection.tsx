@@ -15,6 +15,7 @@ const MODES = [
 
 export function HeroSection() {
   const stage = useRef<HTMLElement>(null);
+  const designerLabel = useRef<HTMLSpanElement>(null);
   const modeRef = useRef(0);
   const target = useRef(0);
   const current = useRef(0);
@@ -51,12 +52,24 @@ export function HeroSection() {
       className="editorial-hero"
       aria-labelledby="hero-name"
       onPointerMove={(event) => {
-        if (reduced || event.pointerType !== 'mouse' || event.target instanceof Element && event.target.closest('a,button')) return;
+        if (reduced || event.pointerType !== 'mouse') return;
+        const label = designerLabel.current;
+        if (label) {
+          const { left, right, top, bottom } = label.getBoundingClientRect();
+          const dx = Math.max(left - event.clientX, event.clientX - right, 0);
+          const dy = Math.max(top - event.clientY, event.clientY - bottom, 0);
+          const proximity = Math.max(0, 1 - Math.hypot(dx, dy) / 112);
+          label.style.setProperty('--designer-proximity', `${Math.round(proximity * 100)}%`);
+        }
+        if (event.target instanceof Element && event.target.closest('a,button')) return;
         const bounds = event.currentTarget.getBoundingClientRect();
         const x = (event.clientX - bounds.left) / bounds.width * 2 - 1;
         moveTo(Math.sign(x) * Math.max(0, (Math.abs(x) - 0.15) / 0.85));
       }}
-      onPointerLeave={() => moveTo(modeRef.current)}
+      onPointerLeave={() => {
+        designerLabel.current?.style.removeProperty('--designer-proximity');
+        moveTo(modeRef.current);
+      }}
     >
       <div className="hero-sheet" aria-hidden="true" />
       <div className="hero-top studio-mono">
@@ -85,7 +98,7 @@ export function HeroSection() {
         </div>
       </div>
       <div className="hero-discipline hero-discipline-design">
-        <span>Designer</span>
+        <span ref={designerLabel}>Designer</span>
         <svg viewBox="12 8 270 142" className="hero-annotations-design" aria-hidden="true" fill="none">
           <path d="M20 132C60 9 153 166 273 30" stroke="currentColor" vectorEffect="non-scaling-stroke" />
           <path d="M20 132L58 15M273 30L212 107M34 34H246V142H34Z" stroke="currentColor" strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />

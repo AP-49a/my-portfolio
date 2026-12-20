@@ -85,6 +85,7 @@ section[id], main[id] { scroll-margin-top: var(--studio-header); }
 
 /* Portrait, headline and two pointer-driven visual treatments */
 .editorial-hero {
+  --hero-highlight: #ff737d;
   --developer: 0;
   --designer: 0;
   position: relative;
@@ -124,7 +125,7 @@ section[id], main[id] { scroll-margin-top: var(--studio-header); }
 .hero-name-swap { display: inline-grid; font: inherit; color: inherit; text-transform: inherit; white-space: nowrap; }
 .hero-name-swap span { grid-area: 1/1; transition: translate .44s var(--studio-ease), opacity .32s ease; }
 .hero-name-swap span + span {
-  color: var(--accent-on-dark);
+  color: var(--hero-highlight);
   font-family: 'Noto Sans Bengali', 'Arial Unicode MS', sans-serif;
   font-size: .7em;
   line-height: 1.25;
@@ -216,7 +217,16 @@ section[id], main[id] { scroll-margin-top: var(--studio-header); }
 .hero-discipline-dev { left: max(4vw, 1.25rem); transform-origin: left center; }
 .hero-discipline-design { right: max(4vw, 1.25rem); text-align: right; transform-origin: right center; }
 .hero-discipline-dev > span { color: color-mix(in srgb, var(--studio-muted), var(--color-fg) calc(var(--developer) * 100%)); transform: scale(calc(1 + var(--developer) * .12)); }
-.hero-discipline-design > span { color: color-mix(in srgb, var(--studio-muted), var(--accent-on-dark) calc(var(--designer) * 100%)); transform: scale(calc(1 + var(--designer) * .12)); }
+.hero-discipline-design > span { color: var(--text-primary); transform: scale(calc(1 + var(--designer) * .12)); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-discipline-design > span {
+    color: color-mix(in srgb, var(--text-primary), var(--hero-highlight) var(--designer-proximity, 0%));
+    transition: color .5s ease-out;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .hero-discipline-design > span:hover { color: var(--hero-highlight); }
+}
 .hero-annotations-dev, .hero-annotations-design { width: min(13vw, 11.5rem); margin-top: .55rem; pointer-events: none; }
 .hero-annotations-dev { justify-self: start; display: grid; gap: .3rem; color: var(--text-primary); opacity: var(--developer); line-height: 1.35; text-transform: none; overflow-wrap: anywhere; }
 .hero-annotations-design { justify-self: end; height: auto; color: var(--accent-on-dark); opacity: var(--designer); }
@@ -248,8 +258,8 @@ section[id], main[id] { scroll-margin-top: var(--studio-header); }
   --section-backdrop: var(--bg-light);
   color: var(--text-inverse);
 }
-.work-section .studio-outline, .about-section .studio-outline { border-color: var(--border-light); }
-.work-section .studio-outline:is(:hover, :focus-visible), .about-section .studio-outline:is(:hover, :focus-visible) { border-color: var(--button-hover-bg); }
+.work-section .studio-outline { border-color: var(--border-light); }
+.work-section .studio-outline:is(:hover, :focus-visible) { border-color: var(--button-hover-bg); }
 .work-header { display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 7vw, 6rem); }
 .flagship-list { display: grid; gap: clamp(2rem, 6vw, 6rem); }
 .project-showcase {
@@ -375,13 +385,15 @@ section[id], main[id] { scroll-margin-top: var(--studio-header); }
 .studio-viewer-slides button[aria-pressed='true'] { color: var(--text-primary); background: var(--bg-accent); }
 
 /* Personal story, tool index and lab */
-.about-editorial { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .65fr); gap: clamp(2rem, 6.5vw, 7.25rem); align-items: center; }
-.about-editorial h2 { font-size: clamp(2.9rem, 6.9vw, 6.8rem); margin: 1rem 0 1.8rem; }
-.about-editorial h2 em { color: var(--color-accent); font-style: normal; }
-.about-copy { max-width: 46ch; margin-bottom: 1.5rem; color: rgb(var(--obsidian-rgb) / .75); }
-.about-portrait { position: relative; align-self: center; overflow: hidden; background: var(--bg-accent); }
-.about-portrait img { width: 100%; height: auto; margin-top: 8%; }
-.about-portrait figcaption { position: absolute; inset: auto .8rem .8rem; width: fit-content; padding: .4rem .6rem; background: var(--bg-primary); color: var(--text-primary); text-transform: uppercase; }
+.about-section { padding-block: clamp(3.5rem, 7vw, 7rem); }
+.about-profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: end; gap: 2rem clamp(2.5rem, 8vw, 7rem); max-width: 58rem; margin-inline: auto; }
+.about-intro .studio-index { text-transform: uppercase; }
+.about-intro h2 { margin-top: .9rem; font: 400 clamp(4rem, 8vw, 6.4rem)/.92 Georgia, serif; letter-spacing: -.015em; }
+.about-intro h2 span { display: block; margin-inline-start: .24em; color: var(--accent-primary); font-style: italic; }
+.about-lead { font-size: clamp(1.125rem, 2vw, 1.45rem); line-height: 1.35; font-weight: 600; }
+.about-copy { max-width: 36ch; margin-top: .7rem; color: rgb(var(--obsidian-rgb) / .75); }
+.about-resume { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; margin-top: .8rem; color: var(--accent-primary); font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.about-resume:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
 
 /* Editorial experience index and closing page */
 .experience-section .section-container { display: grid; grid-template-columns: .72fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
@@ -497,9 +509,9 @@ section[id], main[id] { scroll-margin-top: var(--studio-header); }
   .studio-viewer-inner { max-height: 100%; overscroll-behavior: contain; }
   .studio-viewer-inner footer { flex-direction: column; align-items: flex-start; }
   .studio-viewer-image { height: min(53svh, 430px); }
-  .about-editorial { grid-template-columns: minmax(0, 1fr); }
-  .about-editorial h2 { font-size: clamp(2.55rem, 9vw, 5rem); }
-  .about-portrait { width: min(100%, 350px); }
+  .about-profile { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .about-intro h2 { font-size: clamp(2.8rem, 11vw, 4.5rem); }
+  .about-intro h2 span { display: inline; margin-inline-start: 0; }
   .experience-section .section-container { grid-template-columns: minmax(0, 1fr); }
   .experience-section h2 { font-size: clamp(3rem, 12vw, 6rem); }
   .studio-contact h2 { font-size: clamp(2.75rem, 13vw, 5.5rem); }
