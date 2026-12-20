@@ -5,6 +5,7 @@ import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { StudioCursor } from './components/ui/StudioCursor';
 import { ToastProvider } from './components/ui/Toast';
+import { usePortfolioParallax } from './hooks/usePortfolioParallax';
 import { AboutSection } from './sections/AboutSection';
 import { ContactSection } from './sections/ContactSection';
 import { DesignSection } from './sections/DesignSection';
@@ -18,6 +19,7 @@ const ProjectCaseStudy = lazy(() => import('./pages/ProjectCaseStudy'));
 export function App() {
   const pathname = usePathname();
   const projectMatch = pathname.match(/^\/projects\/([^/]+)\/?$/);
+  usePortfolioParallax(pathname);
 
   useEffect(() => {
     if (pathname !== '/' || !window.location.hash) return;
